@@ -91,7 +91,7 @@ With the marketplace registered from the checkout, Copilot CLI loads the plugin 
 
 ### Third-party skills (APM)
 
-Declared in [`apm.yml`](./apm.yml) and managed by [APM](https://github.com/microsoft/apm). `apm install` fetches them into `.agents/skills/` (gitignored); `install.sh` symlinks them from there, and runs `apm install` first if any skill declared in `apm.yml` has not been fetched. Without APM on `PATH` it stops with an error instead of installing nothing.
+Declared in [`apm.yml`](./apm.yml) and managed by [APM](https://github.com/microsoft/apm). `apm install` fetches them into `.agents/skills/` (gitignored); `install.sh` symlinks them from there, and runs `apm install` first on every install, so a `git pull` that moved `apm.lock.yaml` refreshes the fetched copies. Without APM on `PATH` it stops with an error instead of installing nothing.
 
 | Skill | Source | Invocation |
 |---|---|---|
