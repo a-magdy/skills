@@ -108,9 +108,12 @@ unfetched_apm() {
 }
 
 UNFETCHED="$(unfetched_apm | tr '\n' ' ')"
-if ! $CHECK && [ -n "$UNFETCHED" ]; then
+# Run apm install whenever third-party skills are in scope, not only when one is
+# missing: after a pull that moved apm.lock.yaml the fetched copies are stale.
+# Plain `apm install` follows the lock; it never moves the pins.
+if ! $CHECK && [ ${#DECLARED_APM[@]} -gt 0 ] && { [ ${#SKILLS_TO_INSTALL[@]} -eq 0 ] || [ -n "$UNFETCHED" ]; }; then
   if $DRY_RUN; then
-    echo "would run apm install to fetch: $UNFETCHED(skipped in dry run)"
+    echo "would run apm install to sync pinned skills (skipped in dry run)"
     command -v apm &>/dev/null || echo "note: APM is not on PATH; a real run needs it (brew install microsoft/apm/apm)"
     echo
   elif ! command -v apm &>/dev/null; then
@@ -121,7 +124,7 @@ if ! $CHECK && [ -n "$UNFETCHED" ]; then
       exit 1
     fi
   else
-    echo "Running apm install to fetch: $UNFETCHED"
+    echo "Running apm install to sync pinned skills"
     (cd "$REPO_ROOT" && apm install)
     echo
   fi

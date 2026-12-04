@@ -71,3 +71,17 @@ setup() {
   PATH="/usr/bin:/bin" run /bin/bash "$FIXTURE/install.sh" --dry-run --target "$TARGET" example
   [ "$status" -eq 0 ]
 }
+
+@test "runs apm install even when declared skills are already fetched" {
+  printf 'dependencies:\n  apm:\n  - acme/skills/skills/fetched\n' > "$FIXTURE/apm.yml"
+  mkdir -p "$FIXTURE/.agents/skills/fetched" "$BATS_TEST_TMPDIR/bin"
+  printf '# Fetched\n' > "$FIXTURE/.agents/skills/fetched/SKILL.md"
+  printf '#!/bin/sh\necho "$@" >> "%s/apm.log"\n' "$BATS_TEST_TMPDIR" > "$BATS_TEST_TMPDIR/bin/apm"
+  chmod +x "$BATS_TEST_TMPDIR/bin/apm"
+  PATH="$BATS_TEST_TMPDIR/bin:$PATH" run bash "$FIXTURE/install.sh" --target "$TARGET"
+  [ "$status" -eq 0 ]
+  [ "$(cat "$BATS_TEST_TMPDIR/apm.log")" = "install" ]
+  : > "$BATS_TEST_TMPDIR/apm.log"
+  PATH="$BATS_TEST_TMPDIR/bin:$PATH" run bash "$FIXTURE/install.sh" --dry-run --target "$TARGET"
+  [ ! -s "$BATS_TEST_TMPDIR/apm.log" ]
+}
