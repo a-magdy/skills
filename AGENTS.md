@@ -82,7 +82,7 @@ To try one own skill without the plugin, `./install.sh <skill-name> --claude` sy
 
 Shared conventions across both installers: default to both CLIs, `--claude` / `--copilot` narrow that, `--dry-run` never writes, and anything replaced is moved to a `.backup.*` sibling. Keep new installer code consistent with these.
 
-- `install.sh` runs `apm install` first if any skill declared in `apm.yml` is missing from `.agents/skills/`, and exits 1 if APM is not on `PATH` (unless skills were named explicitly). An existing symlink at the target is re-pointed; a real directory is moved to `<name>.backup.<YYYYMMDD-HHMMSS>`.
+- `install.sh` runs `apm install` on every install of third-party skills (so a pull that changed `apm.lock.yaml` refreshes `.agents/skills/`), and exits 1 if APM is not on `PATH` (unless skills were named explicitly). An existing symlink at the target is re-pointed; a real directory is moved to `<name>.backup.<YYYYMMDD-HHMMSS>`.
 - `install-plugins.sh` skips any CLI not on `PATH` and is safe to re-run.
 
 Full machine bootstrap:
