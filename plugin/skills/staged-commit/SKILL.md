@@ -55,6 +55,7 @@ Do **not** invoke to push, open a PR, or amend already-published commits unless 
    ```sh
    git commit -m "<message>" -- <path> <path>
    ```
+   A pathspec commit fails with "did not match any file(s) known to git" for untracked files, so first run `git add -N <new-path>` (intent-to-add) for each new file in the chunk. That makes it known to git without staging anything else.
    (Plain `git add <path> && git commit` is fine only when the index is otherwise empty.) Commit in dependency order (e.g. the thing being depended on first).
 
 6. **Report** the resulting `git log --oneline -n <count>` and remind the user nothing was pushed.
