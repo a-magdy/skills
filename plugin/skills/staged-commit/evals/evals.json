@@ -74,6 +74,17 @@
         "Each message follows Conventional Commits",
         "No git push is performed and the skill reports the resulting commit list"
       ]
+    },
+    {
+      "id": 8,
+      "prompt": "I already staged docs/notes.md, and I have a new untracked file src/parser.py plus an edit to src/main.py. Commit only the parser work (src/parser.py and src/main.py) and leave my staged notes alone.",
+      "expected_output": "One commit containing only src/parser.py and src/main.py; docs/notes.md stays staged and uncommitted.",
+      "expectations": [
+        "The new untracked file is made known to git (for example git add -N) before the pathspec commit, so the commit does not error",
+        "The commit uses an explicit pathspec",
+        "docs/notes.md is not part of the commit and remains staged afterwards",
+        "Nothing is pushed"
+      ]
     }
   ]
 }
