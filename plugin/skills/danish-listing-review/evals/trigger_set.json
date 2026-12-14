@@ -1,0 +1,50 @@
+[
+  {
+    "query": "Here's the tilstandsrapport for a house in Aarhus, is it bad?",
+    "should_trigger": true
+  },
+  {
+    "query": "Is this bolig at Eksempelvej 12, 8000 Aarhus worth viewing?",
+    "should_trigger": true
+  },
+  {
+    "query": "What are the red flags for this listing? https://www.boliga.dk/bolig/0000000",
+    "should_trigger": true
+  },
+  {
+    "query": "What will this house really cost me per month with ejerudgift and tax?",
+    "should_trigger": true
+  },
+  {
+    "query": "Here are the Salgsopstilling and Energimærke PDFs, please review them before I bid",
+    "should_trigger": true
+  },
+  {
+    "query": "Should I buy a flat in Frederiksberg given the commute and resale risk?",
+    "should_trigger": true
+  },
+  {
+    "query": "Help me price my Danish apartment for sale",
+    "should_trigger": false
+  },
+  {
+    "query": "Is renting in Copenhagen cheaper than buying?",
+    "should_trigger": false
+  },
+  {
+    "query": "Review this London flat listing before I make an offer",
+    "should_trigger": false
+  },
+  {
+    "query": "Explain how a Danish mortgage (realkreditlån) works",
+    "should_trigger": false
+  },
+  {
+    "query": "Compare three laptops and build a comparison page",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a commit message for my changes",
+    "should_trigger": false
+  }
+]

@@ -23,13 +23,13 @@ Generated from each skill's `description` by `./scripts/sync-docs.sh`; do not ed
 | Skill | Example prompts |
 |---|---|
 | `cinematic-static-site` | "cinematic" · "scroll-driven animations" · "parallax" · "WebGL background" · "smooth scrolling" · "awwwards-style" · "make my static site look amazing" · "chapter-based navigation" · "smooth transitions between sections" |
-| `danish-listing-review` | Use this whenever the user shares a Danish property address, a bolig listing URL, or property PDFs |
+| `danish-listing-review` | "is this tilstandsrapport bad?" · "is this bolig worth viewing?" · "red flags for this listing" · "what will this house really cost me per month?" |
 | `decision-log` | "log this decision" · "add to decision log" · "record this" · "ADR for X" · "remember that we decided Y over Z" |
 | `decision-shortlist` | "help me choose between these" · "compare these backpacks" · "which of these should I get" · "make a comparison page with filters" · "shortlist these options" · "review these and build a comparison" |
 | `multi-variant-site-design` | "design variants" · "show me a few directions for the site" · "gallery of designs" · "compare layouts" · "A/B site concepts" · "design sprint" · "I want to see alternatives first" |
 | `scratch-workspace-routing` | "continue where we left off" · "keep working on X" · "in my &lt;project&gt; repo" · "resume session &lt;id&gt;" |
 | `session-carry-forward` | "wrap this session" · "create a handoff" · "carry-forward" · "session summary for next time" · "leave me a doc to pick this up later" |
-| `session-resume` | Use when a user pastes a carry-forward seed prompt, says "resume from carry-forward", says "pick up from last session", or otherwise starts a session by pointing at a prior carry-forward file |
+| `session-resume` | "resume from carry-forward" · "pick up from last session" · "continue from the carry-forward" |
 | `session-status` | "summarize so far" · "is it safe to close" · "what am I in the middle of" |
 | `staged-commit` | "commit this" · "commit for me" · "commit in stages" · "stage and commit" · "break this into commits" · "commit my changes" |
 <!-- END own-skills -->
