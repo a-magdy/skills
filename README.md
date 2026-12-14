@@ -18,7 +18,7 @@ The own skills centre on long, multi-day sessions: keeping track of state, handi
 | Skill | Invocation | What it does |
 |---|---|---|
 | [`cinematic-static-site`](./plugin/skills/cinematic-static-site/) | auto | Build cinematic, presentation-grade static websites with smooth scrolling, GSAP or CSS scroll-triggered reveals, parallax, WebGL backgrounds and chapter-based editorial layouts that feel like an interactive story. |
-| [`danish-listing-review`](./plugin/skills/danish-listing-review/) | auto | Deep buy-side due diligence on a Danish property the user is considering buying. |
+| [`danish-listing-review`](./plugin/skills/danish-listing-review/) | auto | Deep buy-side due diligence on a Danish property the user is considering buying, from the listing PDFs (Salgsopstilling, Tilstandsrapport, Elinstallationsrapport, Energimærke) including colour-coded defect severities that plain text extraction loses. |
 | [`decision-log`](./plugin/skills/decision-log/) | auto | Append a single decision entry to a project-level decision log (`DECISIONS.md` at the repo root by default). |
 | [`decision-shortlist`](./plugin/skills/decision-shortlist/) | auto | Research a shortlist of products or options and build an interactive comparison page where filter sliders grow the options that match and shrink the rest, with real photos, independent review scores, collapsible pros and cons, a metrics table and a verdict. |
 | [`multi-variant-site-design`](./plugin/skills/multi-variant-site-design/) | auto | Design a website by building several parallel, working design variants from one content brief, housing them in a comparison gallery, and promoting the winner to production while keeping the rest as an archive. |
