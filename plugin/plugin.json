@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "personal-skills",
-  "description": "Session-lifecycle skills (status, carry-forward, resume, decision-log), site-design workflows, and Danish property due diligence, with SessionStart/SessionEnd hooks.",
+  "description": "Session-lifecycle skills (status, carry-forward, resume, decision-log), site-design workflows, product comparison pages, and Danish property due diligence, with SessionStart/SessionEnd hooks.",
   "version": "1.4.1",
   "author": {
     "name": "Ahmed Magdy"
