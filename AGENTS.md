@@ -150,7 +150,7 @@ This repo is public. Never commit personal or environment-specific data:
 ## Conventions
 
 - Trigger phrases belong in the `description` (that is all the agent sees when choosing). A body `## When to invoke` section is optional extra detail, never the only place triggers live.
-- Skills that write files: `session-carry-forward`, `decision-log`, `danish-listing-review` (report files), `multi-variant-site-design` and `cinematic-static-site` (site files), and `staged-commit` (commits, never pushes). Everything else is read-only.
+- Skills that write files: `session-carry-forward`, `decision-log`, `danish-listing-review` (report files), `decision-shortlist` (a comparison page and downloaded images), `multi-variant-site-design` and `cinematic-static-site` (site files), and `staged-commit` (commits, never pushes). Everything else is read-only.
 - Output paths default to inside the calling repo so artifacts live with the work they describe.
 - Absolute dates (YYYY-MM-DD) only — relative phrasing breaks across sessions.
 - No `Co-Authored-By` trailers and no AI/tool references in commit messages.

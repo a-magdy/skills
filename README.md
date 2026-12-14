@@ -8,7 +8,7 @@ Agent skills and the tooling to install them, for both [Claude Code](https://doc
 | **Third-party skills**, pinned by commit and content hash | [`apm.yml`](./apm.yml) + [`apm.lock.yaml`](./apm.lock.yaml) | [`install.sh`](./install.sh) |
 | **Whole third-party plugins** (hooks, agents, MCP servers) | [`plugins.list`](./plugins.list) | [`install-plugins.sh`](./install-plugins.sh) |
 
-The own skills centre on long, multi-day sessions: keeping track of state, handing context to the next session, and recording decisions where they belong. A few standalone skills (commits, site design, Danish property due diligence) ship alongside.
+The own skills centre on long, multi-day sessions: keeping track of state, handing context to the next session, and recording decisions where they belong. A few standalone skills (commits, site design, product comparison pages, Danish property due diligence) ship alongside.
 
 ## Own skills
 
@@ -206,7 +206,7 @@ docs/TRIGGERS.md           example prompts per skill
 - **Decisions are always recorded with their rejected alternative.** A decision without context loses half its value next month.
 - **Verification commands ship with the doc.** Drift between sessions is normal, so a carry-forward includes the commands the next session runs first. `session-resume` runs only plainly read-only ones unprompted and asks before anything else, because a carry-forward is a file that may not be yours.
 - **Carry-forwards stay out of git.** `session-carry-forward` adds `carry-forwards/` to the repo's local `.git/info/exclude` unless it is already ignored.
-- **Writes are explicit and local.** The session skills only read, except `session-carry-forward` and `decision-log`, which write one file each. `staged-commit` commits but never pushes; the site and property skills write their own output files. Nothing commits or pushes on its own.
+- **Writes are explicit and local.** The session skills only read, except `session-carry-forward` and `decision-log`, which write one file each. `staged-commit` commits but never pushes; the site, comparison and property skills write their own output files. Nothing commits or pushes on its own.
 - **No `Co-Authored-By` trailers.** The user's commits are the user's.
 
 ## Conventions
