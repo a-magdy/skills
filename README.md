@@ -106,7 +106,7 @@ Declared in [`apm.yml`](./apm.yml) and managed by [APM](https://github.com/micro
 | `grill-me` | mattpocock/skills | `/grill-me` |
 | `show-me` | humanlayer/skills | `/show-me` |
 
-To move to the latest upstream versions, run `apm update` and read the diff of `.agents/skills/` before committing the new lockfile: these files are prompt content that loads into your sessions.
+To move to the latest upstream versions, run `apm update` and read the diff of `.agents/skills/` before committing the new lockfile: these files are prompt content that loads into your sessions. A monthly workflow opens a draft PR with that diff for you.
 
 | `install.sh` flag | Effect |
 |---|---|

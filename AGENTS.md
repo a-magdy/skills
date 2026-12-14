@@ -103,6 +103,8 @@ Currently managed via APM:
 
 To update: `apm update`, then read the diff of `.agents/skills/` before committing the new lockfile. These files are prompt content that loads into sessions.
 
+A monthly workflow (`.github/workflows/apm-update.yml`, also runnable by hand) does this and opens a **draft** PR with the lockfile and the full skill diff; it needs the repo setting "Allow GitHub Actions to create and approve pull requests". Read the diff before merging; its PR does not trigger CI on its own.
+
 ## Whole plugins
 
 1. Add a pipe-delimited line to `plugins.list` (`marketplace_repo | marketplace_name | plugin | targets | description`).
