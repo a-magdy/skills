@@ -80,6 +80,17 @@ if git ls-files -z | xargs -0 grep -nIE '/(Users|home)/[a-z][a-z0-9_-]+' 2>/dev/
      | grep -vE '/(Users|home)/(jane|runner)\b' | grep -v '^scripts/validate-skills.sh:'; then
   err "absolute home path in a tracked file (see lines above)"
 fi
+# 7. Privacy: no credentials or email addresses in tracked files. Documented example
+#    values (lines containing EXAMPLE, example.com/org, noreply) are allowed.
+secret_re='AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----'
+if git ls-files -z | xargs -0 grep -nIE "$secret_re" 2>/dev/null \
+     | grep -v 'EXAMPLE' | grep -v '^scripts/validate-skills.sh:'; then
+  err "possible credential in a tracked file (see lines above)"
+fi
+if git ls-files -z | xargs -0 grep -nIE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}' 2>/dev/null \
+     | grep -vE 'example\.(com|org|net)|noreply|@types/|@anthropic' | grep -v '^scripts/validate-skills.sh:'; then
+  err "email address in a tracked file (see lines above)"
+fi
 if [ -n "$(git ls-files carry-forwards)" ]; then
   err "carry-forwards/ is tracked; it must stay local"
 fi
