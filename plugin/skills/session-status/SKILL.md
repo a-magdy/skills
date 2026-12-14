@@ -22,10 +22,9 @@ This skill never writes a file. If the user wants a handoff doc, invoke `session
 1. **Survey.** Gather state in parallel where possible:
    - `git rev-parse --show-toplevel` to find the repo root (skip if not in one)
    - `git status -sb` for branch + ahead/behind + working-tree state
-   - `git log --oneline origin/<branch>..HEAD` for unpushed commits
+   - Unpushed commits: `git log --oneline @{upstream}..HEAD`. If the branch has no upstream, say so and treat every commit not on the remote default branch as unpushed
    - `git log --oneline -10` for recent context
-   - `jobs -l` for background shell jobs in the current session
-   - Background commands or subagents this session started that may still be live (use whatever this CLI offers for listing them)
+   - Background commands or subagents this session started that may still be live (use whatever this CLI offers for listing them; shell `jobs` shows nothing when each command runs in a fresh shell, so do not treat an empty `jobs` as proof that none are running)
    - The task/todo list, if this CLI has one, for in-progress / pending items
    - `gh run list --limit 3` if a `gh` remote is configured
 2. **Pick the flavor(s)** based on the user's phrasing.
@@ -49,13 +48,13 @@ Tight health check. Return a yes/no on the first line, then the specific items t
 
 Check these, in order:
 
-- Background jobs still running? (`jobs -l`, any in-flight background commands, any active subagents)
+- Background jobs still running? (any in-flight background commands, any active subagents)
 - Working tree dirty? (modified, untracked, staged)
 - Unpushed commits on the current branch?
 - In-flight CI? (`gh run list --status in_progress`)
 - Stale lock files or temporary files this session created?
 - Tasks in `in_progress` status that haven't been completed?
-- Any plan-mode plan that wasn't approved/exited?
+- Any pending plan or approval, if this CLI has one?
 
 If everything is clear: report **"Safe to close."** with a one-line summary of why (e.g. "working tree clean, no background jobs, all commits pushed, no in-flight CI").
 
