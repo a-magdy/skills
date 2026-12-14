@@ -59,8 +59,11 @@ run_soft() {
 # existing registration is left alone, so a marketplace added from a local
 # checkout (for working on the plugin) is not re-pointed at GitHub.
 add_marketplace() {
-  local cli="$1" repo="$2" name="$3"
-  if "$cli" plugin marketplace list 2>/dev/null | grep -qw -- "$name"; then
+  local cli="$1" repo="$2" name="$3" pat
+  # Match the whole name: '-', '.' and '_' count as name characters, so
+  # "tools" does not match a registered "tools-extra".
+  pat="$(printf '%s' "$name" | sed 's/[][\\.^$*+?(){}|/]/\\&/g')"
+  if "$cli" plugin marketplace list 2>/dev/null | grep -Eq -- "(^|[^[:alnum:]_.-])${pat}($|[^[:alnum:]_.-])"; then
     echo "  marketplace $name already registered in $cli — keeping it"
     return 0
   fi
@@ -72,7 +75,9 @@ add_marketplace() {
 # third-party skills come from the same clone.
 OWN_MARKETPLACE=""
 if [ -f "$REPO_ROOT/marketplace.json" ]; then
-  OWN_MARKETPLACE="$(sed -n 's/^[[:space:]]*"name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$REPO_ROOT/marketplace.json" | head -n 1)"
+  # Read the top-level "name" as JSON; the first "name" line in the text is
+  # only right while the key order happens to stay as it is.
+  OWN_MARKETPLACE="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("name",""))' "$REPO_ROOT/marketplace.json" 2>/dev/null || true)"
 fi
 
 # Effective targets: explicit flags if given, otherwise both.
