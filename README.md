@@ -220,4 +220,6 @@ docs/TRIGGERS.md           example prompts per skill
 
 A new skill should fill a gap that synthesizes across several sources (git, GitHub, the task list, memory), follow a non-obvious template, or persist information that would otherwise be lost across sessions. A skill that dresses up a single shell command is not worth the surface area.
 
+The checklist is in [CONTRIBUTING.md](./CONTRIBUTING.md); report security problems as described in [SECURITY.md](./SECURITY.md).
+
 See [Anthropic's skill documentation](https://docs.claude.com/en/docs/claude-code/skills) for the skill format. Licensed under [MIT](./LICENSE).
