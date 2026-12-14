@@ -1,0 +1,14 @@
+[
+  {"query": "show me a few directions for the site before I commit", "should_trigger": true},
+  {"query": "build design variants of my homepage and a gallery to compare them", "should_trigger": true},
+  {"query": "I want to see alternatives first, run a design sprint", "should_trigger": true},
+  {"query": "A/B site concepts with the same content", "should_trigger": true},
+  {"query": "compare layouts for my portfolio side by side", "should_trigger": true},
+  {"query": "polish the design of my current homepage", "should_trigger": false},
+  {"query": "pick a visual style for one settings screen", "should_trigger": false},
+  {"query": "add parallax and WebGL to my landing page", "should_trigger": false},
+  {"query": "fix the contrast on my buttons", "should_trigger": false},
+  {"query": "compare these backpacks and build a comparison page with filters", "should_trigger": false},
+  {"query": "write a blog post about design systems", "should_trigger": false},
+  {"query": "deploy the site to production", "should_trigger": false}
+]

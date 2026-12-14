@@ -1,0 +1,14 @@
+[
+  {"query": "make my static landing page feel cinematic with scroll-driven animations", "should_trigger": true},
+  {"query": "add a WebGL background and parallax to this site", "should_trigger": true},
+  {"query": "I want an awwwards-style story site with chapter-based navigation", "should_trigger": true},
+  {"query": "add smooth scrolling and smooth transitions between sections", "should_trigger": true},
+  {"query": "make my static site look amazing, it feels flat", "should_trigger": true},
+  {"query": "choose a colour palette and typography for my dashboard", "should_trigger": false},
+  {"query": "restyle this React button component", "should_trigger": false},
+  {"query": "show me three different design directions for the site", "should_trigger": false},
+  {"query": "fix the layout bug on my mobile nav", "should_trigger": false},
+  {"query": "write a README for my project", "should_trigger": false},
+  {"query": "compare these laptops and build a comparison page", "should_trigger": false},
+  {"query": "deploy my static site to GitHub Pages", "should_trigger": false}
+]
