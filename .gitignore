@@ -14,3 +14,14 @@ apm_modules/
 
 # Session handoff docs (real session state; never commit)
 carry-forwards/
+
+# Python bytecode left by running the bundled skill scripts
+__pycache__/
+*.pyc
+
+# Backups the installers move replaced files to (<name>.backup.<timestamp>)
+*.backup.*
+
+# Local agent settings and editor swap files
+.claude/settings.local.json
+*.swp
