@@ -8,20 +8,33 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Validate JSON manifests
+      - name: Validate JSON files
         run: |
           for f in marketplace.json .claude-plugin/marketplace.json \
                    plugin/plugin.json plugin/.claude-plugin/plugin.json \
                    plugin/hooks/hooks.json plugin/com.github.copilot/hooks/hooks.json; do
             [ -f "$f" ] || { echo "missing: $f"; exit 1; }
-            python3 -c "import json,sys; json.load(open('$f')); print('OK  '+ '$f')"
           done
+          # every tracked JSON file must parse (manifests, hooks, eval sets)
+          git ls-files -z '*.json' | xargs -0 -n1 python3 -c \
+            'import json,sys; json.load(open(sys.argv[1])); print("OK  " + sys.argv[1])'
+
+      - name: Compile skill Python scripts
+        run: |
+          export PYTHONDONTWRITEBYTECODE=1
+          git ls-files -z 'plugin/skills/*.py' | xargs -0 -r -n1 python3 -c \
+            'import sys; compile(open(sys.argv[1]).read(), sys.argv[1], "exec"); print("OK  " + sys.argv[1])'
 
       - name: Shell lint (syntax + shellcheck)
         run: |
