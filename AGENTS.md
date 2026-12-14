@@ -28,6 +28,7 @@ skills/
 ├─ plugins.list               ← whole-plugin manifest (pipe-delimited)
 ├─ apm.yml, apm.lock.yaml     ← APM manifest and lockfile (pinned commits + hashes)
 ├─ VERSION                    ← single source of truth for the version
+├─ SECURITY.md, CONTRIBUTING.md   ← public-repo policy docs (PR template in .github/)
 ├─ scripts/
 │   ├─ sync-version.sh        ← stamps VERSION into every manifest
 │   ├─ sync-docs.sh           ← regenerates the skill tables in README.md and docs/TRIGGERS.md
