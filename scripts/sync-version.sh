@@ -49,10 +49,19 @@ for path in files:
         with open(path) as f:
             data = json.load(f)
     except FileNotFoundError:
+        # a listed manifest that vanished must not pass --check silently
+        if check_flag:
+            drift.append(f"{path}: manifest missing")
         continue
 
     def stamp(obj):
         changed = False
+        # plugin manifests must carry their own top-level version
+        if path.endswith("plugin.json") and "version" not in obj:
+            if check_flag:
+                drift.append(f"{path}: no top-level version")
+            else:
+                obj["version"] = version; changed = True
         if "version" in obj and obj["version"] != version:
             if check_flag:
                 drift.append(f"{path}: {obj['version']} != {version}")
