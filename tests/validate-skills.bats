@@ -78,3 +78,19 @@ add_skill() {
   [ "$status" -eq 1 ]
   [[ "$output" == *"absolute home path"* ]]
 }
+
+@test "rejects credentials and email addresses in tracked files" {
+  # Built from parts so this test file does not itself contain either.
+  printf 'token %s%s\n' 'ghp_' 'abcdefghijklmnopqrstuvwxyz0123456789' > leak.md
+  git add leak.md
+  run ./scripts/validate-skills.sh
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"possible credential"* ]]
+  printf 'contact %s%s\n' 'someone@' 'corp.dev' > leak.md
+  run ./scripts/validate-skills.sh
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"email address"* ]]
+  printf 'contact %s%s\n' 'someone@' 'example.com' > leak.md
+  run ./scripts/validate-skills.sh
+  [ "$status" -eq 0 ]
+}
