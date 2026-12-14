@@ -89,3 +89,17 @@ STUB
   ! grep -q 'plugin update extras' "$LOG"
   grep -qx 'copilot plugin marketplace add acme/extras' "$LOG"
 }
+
+@test "a registered marketplace with a longer name does not count as registered" {
+  export REGISTERED="tools-marketplace-extra"
+  run bash "$FIXTURE/install-plugins.sh"
+  [ "$status" -eq 0 ]
+  grep -qx 'claude plugin marketplace add acme/tools-marketplace' "$LOG"
+}
+
+@test "reads the own marketplace name even when a plugin entry comes first" {
+  printf '{\n  "plugins": [{"name": "other"}],\n  "name": "tools-marketplace"\n}\n' > "$FIXTURE/marketplace.json"
+  run bash "$FIXTURE/install-plugins.sh"
+  [ "$status" -eq 0 ]
+  grep -qx "claude plugin marketplace add $FIXTURE" "$LOG"
+}
