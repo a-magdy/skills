@@ -1,6 +1,6 @@
 ---
 name: decision-log
-description: Append a single decision entry to a project-level decision log (`DECISIONS.md` at the repo root by default). Each entry records what was chosen, the rejected alternative, the reason, and the consequences. Use when the user says "log this decision", "add to decision log", "record this", "ADR for X", "remember that we decided Y over Z", or any phrasing that asks to persist a decision beyond the current session. Different from the `session-carry-forward` skill, which captures decisions only inside per-session handoff docs; this skill accumulates them in a long-lived, project-level record.
+description: Append a single decision entry to a project-level decision log (`DECISIONS.md` at the repo root by default). Each entry records what was chosen, the rejected alternative, the reason, and the consequences. Use when the user says "log this decision", "add to decision log", "record this", "ADR for X", "remember that we decided Y over Z", or any phrasing that asks to persist a decision beyond the current session. Not for a session handoff doc (use session-carry-forward), which keeps decisions only for the next session, and not for choosing between several options (use decision-shortlist).
 ---
 
 # decision-log
@@ -20,12 +20,14 @@ Don't invoke automatically on every decision-shaped statement. Only when the use
 
 **Default: `<repo-root>/DECISIONS.md`.** Single file, chronological (newest decisions at the top).
 
-Decision tree:
+Pick the location with the first rule that applies:
 
-1. If `git rev-parse --show-toplevel` succeeds, use `<repo-root>/DECISIONS.md`.
-2. If `<repo-root>/docs/decisions/` exists as a directory, write to a new file there using the pattern `YYYY-MM-DD-<slug>.md` (one decision per file, ADR-style). This matches existing convention.
-3. If the user provides an explicit path, honor it.
-4. Otherwise, fall back to `<repo-root>/DECISIONS.md`, creating the file with a header if missing.
+1. The user gave an explicit path: use it.
+2. `<repo-root>/DECISIONS.md` already exists: append there.
+3. `<repo-root>/docs/decisions/` exists as a directory: write a new file there named `YYYY-MM-DD-<slug>.md` (one decision per file, ADR-style), matching the existing convention.
+4. Otherwise create `<repo-root>/DECISIONS.md` with a header.
+
+`<repo-root>` is the output of `git rev-parse --show-toplevel`; outside a git repository, use the current directory.
 
 ## Procedure
 
