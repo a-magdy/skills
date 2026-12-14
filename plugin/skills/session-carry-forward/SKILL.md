@@ -31,7 +31,7 @@ Don't invoke automatically — only when the user explicitly asks for a handoff.
 Decision tree for picking the path:
 
 1. If the current working directory is inside a git repo (run `git rev-parse --show-toplevel`), put the file under `<repo-root>/carry-forwards/<YYYY-MM-DD>-<slug>.md`. Create the directory if missing.
-2. Else, fall back to `~/.claude/carry-forwards/<basename-of-cwd>-<YYYY-MM-DD>-<slug>.md`.
+2. Else, fall back to `~/.local/state/carry-forwards/<basename-of-cwd>-<YYYY-MM-DD>-<slug>.md`.
 3. The user can override either with `path:` or a literal absolute path. Honor it.
 
 Do not check in or commit the file yourself unless the user explicitly asks. Mention the path you wrote to.

@@ -19,7 +19,7 @@ Do not invoke automatically just because there's a `carry-forwards/` directory i
 
 - **Carry-forward path** — explicit path the user provided, or:
   - The most recent file under `<repo-root>/carry-forwards/*.md` (sort by filename, which encodes YYYY-MM-DD).
-  - Failing that, `~/.claude/carry-forwards/*` matching the current repo basename.
+  - Failing that, `~/.local/state/carry-forwards/*` matching the current repo basename.
 - If multiple recent files exist and the choice is ambiguous, ask the user which one. Don't guess.
 
 ## Procedure
