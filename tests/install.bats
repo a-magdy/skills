@@ -67,3 +67,29 @@ setup() {
   [[ "$output" == *"skip: nonexistent"* ]]
   [ ! -e "$TARGET/nonexistent" ]
 }
+
+@test "rejects a skill name that is a path" {
+  run bash "$FIXTURE/install.sh" --target "$TARGET" ../example
+  [ "$status" -eq 2 ]
+  [[ "$output" == *"invalid skill name"* ]]
+  run bash "$FIXTURE/install.sh" --target "$TARGET" plugin/skills/example
+  [ "$status" -eq 2 ]
+}
+
+@test "a repeated target is installed once" {
+  run bash "$FIXTURE/install.sh" --target "$TARGET" --target "$TARGET" example
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"1 installed, 0 skipped, 0 backed up"* ]]
+}
+
+@test "two runs in the same second keep both backups" {
+  mkdir -p "$BATS_TEST_TMPDIR/bin"
+  printf '#!/bin/sh\necho 20260101-000000\n' > "$BATS_TEST_TMPDIR/bin/date"
+  chmod +x "$BATS_TEST_TMPDIR/bin/date"
+  mkdir -p "$TARGET/example"; printf 'one\n' > "$TARGET/example/f"
+  PATH="$BATS_TEST_TMPDIR/bin:$PATH" run bash "$FIXTURE/install.sh" --copy --target "$TARGET" example
+  [ "$status" -eq 0 ]
+  PATH="$BATS_TEST_TMPDIR/bin:$PATH" run bash "$FIXTURE/install.sh" --copy --target "$TARGET" example
+  [ "$status" -eq 0 ]
+  [ "$(ls -d "$TARGET"/example.backup.* | wc -l | tr -d ' ')" = "2" ]
+}
