@@ -70,6 +70,10 @@ Other valid choices: Next.js (static export), Nuxt (static), Hugo + JS modules.
 Do NOT use Tailwind out of the box for this kind of site. The responsive grid and animation needs
 are too specific. Instead, create a **custom utility layer** alongside component classes:
 
+> `@custom-media` is not supported by browsers. It needs the `postcss-custom-media` plugin in
+> your PostCSS config (Astro does not include it); without it these rules silently never apply.
+> The alternative is to write the literal queries (`@media (min-width: 1024px)`).
+
 ```css
 /* === Custom breakpoints (use semantic names, not just sm/md/lg) === */
 /* tb = tablet, dk = desktop, ml = medium-large, lg = large */
@@ -204,6 +208,8 @@ npm install lenis
 
 ```js
 import Lenis from 'lenis';
+// Drive Lenis from ONE place: this requestAnimationFrame loop, or the gsap.ticker line in
+// "Connecting Lenis" below when using GSAP. Doing both runs lenis.raf twice per frame.
 
 const lenis = new Lenis({
   duration: 1.2,        // scroll duration (seconds)
@@ -212,6 +218,7 @@ const lenis = new Lenis({
   touchMultiplier: 2,
 });
 
+// Without GSAP:
 function raf(time) {
   lenis.raf(time);
   requestAnimationFrame(raf);
@@ -219,7 +226,8 @@ function raf(time) {
 requestAnimationFrame(raf);
 ```
 
-Add the `lenis` class to `<html>` and `loaded` class to `<body>` after initialization:
+Lenis adds its own `lenis` class to `<html>`, so do not add it by hand. Include its stylesheet
+(`import 'lenis/dist/lenis.css'`) or this equivalent:
 
 ```css
 html.lenis { height: auto; }
@@ -228,7 +236,7 @@ html.lenis body { height: auto; }
 
 ### Connecting Lenis to scroll-based animations
 
-If using GSAP ScrollTrigger:
+If using GSAP ScrollTrigger, remove the `requestAnimationFrame` loop above and use this instead:
 ```js
 lenis.on('scroll', ScrollTrigger.update);
 gsap.ticker.add((time) => lenis.raf(time * 1000));
@@ -257,17 +265,13 @@ gsap.registerPlugin(ScrollTrigger);
 
 1. **Fade-up reveal** (most versatile — use for headings, paragraphs, cards):
 ```js
-gsap.from('.reveal-up', {
-  y: 60,
-  opacity: 0,
-  duration: 1,
-  stagger: 0.15,
-  ease: 'power3.out',
-  scrollTrigger: {
-    trigger: '.reveal-up',
-    start: 'top 85%',
-    toggleActions: 'play none none none',
-  },
+// One trigger per element. A string trigger such as '.reveal-up' resolves to the
+// FIRST match only, which would reveal every element when the first one scrolls in.
+gsap.set('.reveal-up', { y: 60, opacity: 0 });
+ScrollTrigger.batch('.reveal-up', {
+  start: 'top 85%',
+  once: true,
+  onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 1, stagger: 0.15, ease: 'power3.out' }),
 });
 ```
 
@@ -317,11 +321,14 @@ gsap.from('.split-text span', {
 
 5. **Counter / number tick-up**:
 ```js
-gsap.from('.stat-number', {
-  textContent: 0,
-  duration: 2,
-  snap: { textContent: 1 },
-  scrollTrigger: { trigger: '.stat-number', start: 'top 80%' },
+// Give each number its own trigger (a string trigger would only watch the first).
+gsap.utils.toArray('.stat-number').forEach((el) => {
+  gsap.from(el, {
+    textContent: 0,
+    duration: 2,
+    snap: { textContent: 1 },
+    scrollTrigger: { trigger: el, start: 'top 80%' },
+  });
 });
 ```
 
