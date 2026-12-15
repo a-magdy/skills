@@ -56,4 +56,5 @@ Prompts where two skills compete. Be explicit if the wrong one fires.
 - "make the site look premium": `frontend-design` (visual style) vs `cinematic-static-site` (motion). Add "variants" / "options" and `multi-variant-site-design` joins in.
 - "record this": `decision-log`, but generic enough to miss. Say "log this decision".
 - "compare these options": `decision-shortlist` (research and a filterable comparison page for things to buy or pick) vs `multi-variant-site-design` (design variants of a site). Once a choice is made, "log this decision" is `decision-log`.
+- "summarize this session": `session-status` prints a snapshot in the reply ("summarize so far", "is it safe to close") and writes nothing; `session-carry-forward` writes a handoff file for the next session ("session summary for next time").
 - "continue where we left off": `scratch-workspace-routing` finds the repo when the session started outside it; `session-resume` takes over once a carry-forward doc is found there.
