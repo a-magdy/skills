@@ -36,7 +36,7 @@ Decision tree for picking the path:
 
 Do not check in or commit the file yourself unless the user explicitly asks. Mention the path you wrote to.
 
-**Keep it out of version control.** A carry-forward captures real session state (accounts, org names, open problems), and the calling repo may be public. After writing inside a repo, run `git check-ignore -q <path>`; if the file is not ignored, append `carry-forwards/` to `<repo-root>/.git/info/exclude` (a local, untracked ignore file, so nothing in the repo changes) and tell the user you did. If the user wants handoffs tracked for a teammate, they can say so and you skip this step.
+**Keep it out of version control.** A carry-forward captures real session state (accounts, org names, open problems), and the calling repo may be public. After writing inside a repo, run `git check-ignore -q <path>`; if the file is not ignored, append `carry-forwards/` to the file printed by `git rev-parse --git-path info/exclude` (works in worktrees, where `.git` is a file; the file is shared by all worktrees of the repo; a local, untracked ignore file, so nothing in the repo changes) and tell the user you did. If the user wants handoffs tracked for a teammate, they can say so and you skip this step.
 
 ## Procedure
 

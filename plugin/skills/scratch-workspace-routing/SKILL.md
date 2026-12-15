@@ -45,7 +45,7 @@ Search in this order and stop as soon as one strong candidate verifies:
 2. Recent editor workspaces, if readable (e.g. VS Code's recently-opened list).
 3. Common project roots: `~/dev`, `~/code`, `~/src`, `~/projects`, `~/repos`, `~/work`, `~/git`, `~/Developer`, and their immediate subfolders.
 
-Keep it cheap: `find <root> -maxdepth 4 -type d -name .git -prune` filtered by the name clue, pruning `node_modules`, `.venv`, `vendor`, build output and caches. Never scan `/` or the whole home directory recursively. If reading outside the working directory needs permission, ask once with the specific directories you want to read.
+Keep it cheap: `find <root> -maxdepth 4 -name .git -prune -print` (no `-type d`: in worktrees and submodules `.git` is a file) filtered by the name clue, pruning `node_modules`, `.venv`, `vendor`, build output and caches. Never scan `/` or the whole home directory recursively. If reading outside the working directory needs permission, ask once with the specific directories you want to read.
 
 ## 4. Verify each candidate
 

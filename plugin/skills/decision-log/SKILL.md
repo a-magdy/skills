@@ -18,7 +18,7 @@ Don't invoke automatically on every decision-shaped statement. Only when the use
 
 ## Output location
 
-**Default: `<repo-root>/DECISIONS.md`.** Single file, chronological (newest decisions at the top).
+**Default: `<repo-root>/DECISIONS.md`.** Single file, chronological (newest decisions at the top when you create it; an existing file keeps its own order).
 
 Pick the location with the first rule that applies:
 
@@ -54,7 +54,7 @@ Pick the location with the first rule that applies:
 
    If any of these can't be inferred and the user hasn't given them, ask once. Don't invent the rejected alternative — if the user only said "we chose X", ask what was rejected.
 
-5. **Insert the new entry** immediately after the header / introduction block, above the previous most-recent entry. Newest-first ordering.
+5. **Insert the new entry** immediately after the header / introduction block, above the previous most-recent entry. Follow the file's existing ordering; use newest-first only when you are creating the file.
 
 6. **Tell the user** the path and quote the new entry back to them so they can verify.
 
