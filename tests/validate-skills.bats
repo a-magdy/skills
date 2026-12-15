@@ -16,6 +16,9 @@ setup() {
 add_skill() {
   mkdir -p "$SKILL"
   printf -- '---\nname: example-skill\ndescription: %s\n---\n\n# Example\n' "$1" > "$SKILL/SKILL.md"
+  mkdir -p "$SKILL/evals"
+  printf '[{"query":"x","should_trigger":true}]\n' > "$SKILL/evals/trigger_set.json"
+  printf '{"skill_name":"example-skill","evals":[{"id":1,"prompt":"p","expected_output":"o","expectations":["e"]}]}\n' > "$SKILL/evals/evals.json"
   git add -A
 }
 
@@ -105,4 +108,13 @@ add_skill() {
   run ./scripts/validate-skills.sh
   [ "$status" -eq 1 ]
   [[ "$output" == *"plugin awesome-copilot is in plugins.list but missing"* ]]
+}
+
+@test "requires both eval files for every own skill" {
+  add_skill "Example skill. Use when asked to \"do the example\", \"run the example\" or \"try the example\". Not for other things (use another)."
+  rm "$SKILL/evals/evals.json"
+  git add -A
+  run ./scripts/validate-skills.sh
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"evals/evals.json is missing"* ]]
 }
