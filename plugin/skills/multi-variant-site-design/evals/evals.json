@@ -1,0 +1,28 @@
+{
+  "skill_name": "multi-variant-site-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Show me a few directions for my portfolio site before I commit. Same content, different designs.",
+      "expected_output": "A written brief in variants/BRIEF.md, three to nine distinctly named variants that each open without a build step, and a gallery page linking them.",
+      "expectations": [
+        "A shared brief is written first and stored as variants/BRIEF.md",
+        "At least three variants exist and differ in layout, typography, colour and personality",
+        "Variants have evocative names, not variant-1",
+        "Each variant works by opening its HTML file without a build step",
+        "A gallery page links every variant"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I picked the 'hangar' variant. Promote it to production.",
+      "expected_output": "The winner's files and shared assets are copied into the production folder with relative paths fixed, gallery-only UI removed, and the gallery kept intact as an archive.",
+      "expectations": [
+        "Relative asset paths are rewritten for the production location",
+        "The back-to-gallery link is removed from the promoted copy",
+        "The gallery and the other variants are left in place as an archive",
+        "The production folder is the existing site root if there is one, not assumed to be docs/"
+      ]
+    }
+  ]
+}
