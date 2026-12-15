@@ -150,5 +150,30 @@ for name in sorted(readme_plugins - plugins):
 sys.exit(bad)
 PY
 
+# 9. Every own skill ships both eval files, with the documented shape.
+python3 - <<'PY' || fail=1
+import glob, json, os, sys
+bad = 0
+for d in sorted(glob.glob("plugin/skills/*/")):
+    name = os.path.basename(d.rstrip("/"))
+    for fn in ("trigger_set.json", "evals.json"):
+        path = os.path.join(d, "evals", fn)
+        if not os.path.isfile(path):
+            print(f"ERROR: {path} is missing", file=sys.stderr); bad = 1; continue
+        try:
+            data = json.load(open(path))
+        except ValueError as e:
+            print(f"ERROR: {path} is not valid JSON ({e})", file=sys.stderr); bad = 1; continue
+        if fn == "trigger_set.json":
+            ok = isinstance(data, list) and data and all(
+                isinstance(x, dict) and isinstance(x.get("query"), str) and isinstance(x.get("should_trigger"), bool) for x in data)
+        else:
+            ok = (isinstance(data, dict) and data.get("skill_name") == name and isinstance(data.get("evals"), list) and data["evals"]
+                  and all(isinstance(e, dict) and e.get("prompt") and e.get("expected_output") and isinstance(e.get("expectations", []), list) for e in data["evals"]))
+        if not ok:
+            print(f"ERROR: {path} does not match the documented shape (see AGENTS.md)", file=sys.stderr); bad = 1
+sys.exit(bad)
+PY
+
 [ "$fail" -eq 0 ] && echo "OK: skills, manifests and docs are consistent"
 exit "$fail"

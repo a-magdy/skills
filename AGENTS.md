@@ -127,6 +127,8 @@ The `skill-creator` skill (managed via APM) can run evals against a skill. Conve
 - `trigger_set.json` — `[{ "query": "...", "should_trigger": true|false }]`, roughly half near-misses. Measures whether `description` fires correctly.
 - `evals.json` — `{ skill_name, evals: [{ id, prompt, expected_output, expectations[] }] }`. Measures whether the skill does the right thing.
 
+`validate-skills.sh` fails when an own skill lacks either file or one does not match this shape.
+
 Manual-only skills should never trigger from natural language, so their trigger sets are all `false` plus a slash-invocation check.
 
 ## Keeping Claude and Copilot in sync
