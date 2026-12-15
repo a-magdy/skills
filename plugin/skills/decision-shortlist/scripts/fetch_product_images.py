@@ -18,7 +18,9 @@ from pathlib import Path
 
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 IMG = re.compile(r"\.(jpe?g|png|webp|avif)(\?|$)", re.I)
-SKIP = re.compile(r"(logo|icon|sprite|favicon|placeholder|badge|rating|flag|avatar|payment|share|social|/product/grid/|/\d{2}x\d{2}/)", re.I)
+# Matched against the URL path only (never the host) and only on whole words, so a
+# shop called "iconic-bags" or a file called "flagship-pack.jpg" is not dropped.
+SKIP = re.compile(r"(?:(?<![A-Za-z0-9])(?:logo|icon|sprite|favicon|placeholder|badge|rating|flag|avatar|payment|share|social)s?(?![A-Za-z]))|/product/grid/|/\d{2}x\d{2}/", re.I)
 
 
 def get(url, binary=False, referer=None):
@@ -100,7 +102,7 @@ def candidates(url, keywords, size):
     seen, out = set(), []
     for u in found:
         u = urllib.parse.urljoin(url, html.unescape(u.strip()))
-        if not u.startswith("http") or SKIP.search(u) or not (IMG.search(u) or "image" in u or "klarna" in u):
+        if not u.startswith("http") or SKIP.search(urllib.parse.urlparse(u).path) or not (IMG.search(u) or "image" in u or "klarna" in u):
             continue
         u = upsize(u, size)
         key = re.sub(r"[?#].*$", "", u)

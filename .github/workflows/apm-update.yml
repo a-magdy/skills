@@ -25,11 +25,17 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
-      - name: Skip when an update PR is already open
+      - name: Require the default branch, and skip when an update PR is open
         id: open
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # The lockfile and the PR base must both come from the default branch.
+          default="$(gh api "repos/${GITHUB_REPOSITORY}" --jq .default_branch)"
+          if [ "$GITHUB_REF_NAME" != "$default" ]; then
+            echo "::error::run this workflow from the default branch ($default), not $GITHUB_REF_NAME"
+            exit 1
+          fi
           n="$(gh api "repos/${GITHUB_REPOSITORY}/pulls?state=open&head=${GITHUB_REPOSITORY_OWNER}:${BRANCH}" --jq 'length')"
           echo "open=${n}" >> "$GITHUB_OUTPUT"
 
