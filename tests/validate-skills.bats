@@ -94,3 +94,15 @@ add_skill() {
   run ./scripts/validate-skills.sh
   [ "$status" -eq 0 ]
 }
+
+@test "rejects third-party tables that drift from apm.yml and plugins.list" {
+  sed -i.bak '/^| `grill-me` |/d' README.md && rm README.md.bak
+  run ./scripts/validate-skills.sh
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"grill-me is in apm.yml but missing from the README third-party table"* ]]
+  git checkout -q -- README.md
+  sed -i.bak '/^| `awesome-copilot` |/d' README.md && rm README.md.bak
+  run ./scripts/validate-skills.sh
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"plugin awesome-copilot is in plugins.list but missing"* ]]
+}

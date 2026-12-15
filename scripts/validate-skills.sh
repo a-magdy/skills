@@ -95,5 +95,60 @@ if [ -n "$(git ls-files carry-forwards)" ]; then
   err "carry-forwards/ is tracked; it must stay local"
 fi
 
+# 8. Hand-written third-party tables must list exactly what apm.yml and plugins.list declare.
+python3 - <<'PY' || fail=1
+import re, sys
+
+def section(text, start, end=r"^#{1,3} "):
+    m = re.search(start, text, re.M)
+    if not m:
+        return ""
+    rest = text[m.end():]
+    n = re.search(end, rest, re.M)
+    return rest[:n.start()] if n else rest
+
+def table_names(block):
+    return set(re.findall(r"^\|\s*`([^`]+)`", block, re.M))
+
+readme = open("README.md").read()
+agents = open("AGENTS.md").read()
+bad = 0
+
+# apm.yml dependency names (last path segment of each "- owner/repo/..." entry)
+apm = set()
+in_apm = False
+for line in open("apm.yml"):
+    if re.match(r"^\s+apm:\s*$", line):
+        in_apm = True
+        continue
+    if in_apm:
+        m = re.match(r"^\s+-\s+(\S+)", line)
+        if m:
+            apm.add(m.group(1).rstrip("/").split("/")[-1])
+        elif line.strip() and not line.startswith(" "):
+            in_apm = False
+
+readme_apm = table_names(section(readme, r"^### Third-party skills \(APM\)[\s\S]*?^\| Skill \| Source[^\n]*\n", r"\n\s*\n"))
+agents_apm = set(re.findall(r"`([a-z0-9-]+)`", section(agents, r"^Currently managed via APM:", r"\n\s*\n")))
+for label, found in (("README third-party table", readme_apm), ("AGENTS.md APM list", agents_apm)):
+    for name in sorted(apm - found):
+        print(f"ERROR: {name} is in apm.yml but missing from the {label}", file=sys.stderr); bad = 1
+    for name in sorted(found - apm):
+        print(f"ERROR: {name} is in the {label} but not in apm.yml", file=sys.stderr); bad = 1
+
+# plugins.list plugin names (third column)
+plugins = set()
+for line in open("plugins.list"):
+    line = line.strip()
+    if line and not line.startswith("#"):
+        plugins.add(line.split("|")[2].strip())
+readme_plugins = table_names(section(readme, r"^\| Plugin \| Targets", r"\n\s*\n"))
+for name in sorted(plugins - readme_plugins):
+    print(f"ERROR: plugin {name} is in plugins.list but missing from the README plugin table", file=sys.stderr); bad = 1
+for name in sorted(readme_plugins - plugins):
+    print(f"ERROR: plugin {name} is in the README plugin table but not in plugins.list", file=sys.stderr); bad = 1
+sys.exit(bad)
+PY
+
 [ "$fail" -eq 0 ] && echo "OK: skills, manifests and docs are consistent"
 exit "$fail"
