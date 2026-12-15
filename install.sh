@@ -47,6 +47,7 @@ MODE="symlink"
 DRY_RUN=false
 CHECK=false
 WITH_PLUGINS=false
+CUSTOM_TARGET=false
 PLUGIN_ARGS=()
 SKILLS_TO_INSTALL=()
 
@@ -67,6 +68,7 @@ while [[ $# -gt 0 ]]; do
     --claude)  TARGET_DIRS+=("$CLAUDE_TARGET");  TARGET_APM_SRCS+=(".agents/skills"); PLUGIN_ARGS+=("--claude");  shift ;;
     --copilot) TARGET_DIRS+=("$COPILOT_TARGET"); TARGET_APM_SRCS+=(".agents/skills"); PLUGIN_ARGS+=("--copilot"); shift ;;
     --target)  [ $# -ge 2 ] || { echo "--target needs a path" >&2; exit 2; }
+               CUSTOM_TARGET=true
                TARGET_DIRS+=("$2");              TARGET_APM_SRCS+=(".agents/skills"); shift 2 ;;
     --dry-run) DRY_RUN=true; shift ;;
     --check)   CHECK=true; shift ;;
@@ -74,9 +76,24 @@ while [[ $# -gt 0 ]]; do
     -h|--help) print_help; exit 0 ;;
     --) shift; SKILLS_TO_INSTALL+=("$@"); break ;;
     -*) echo "unknown flag: $1" >&2; exit 2 ;;
+    */*|.*) echo "invalid skill name: $1 (a skill name is a folder name, not a path)" >&2; exit 2 ;;
     *)  SKILLS_TO_INSTALL+=("$1"); shift ;;
   esac
 done
+
+# Repeating a target flag must not install twice (parallel arrays, kept in step).
+_dedup_dirs=(); _dedup_srcs=()
+for _i in "${!TARGET_DIRS[@]}"; do
+  _seen=false
+  for _d in ${_dedup_dirs[@]+"${_dedup_dirs[@]}"}; do
+    [ "$_d" = "${TARGET_DIRS[$_i]}" ] && _seen=true
+  done
+  if ! $_seen; then
+    _dedup_dirs+=("${TARGET_DIRS[$_i]}"); _dedup_srcs+=("${TARGET_APM_SRCS[$_i]}")
+  fi
+done
+TARGET_DIRS=(${_dedup_dirs[@]+"${_dedup_dirs[@]}"})
+TARGET_APM_SRCS=(${_dedup_srcs[@]+"${_dedup_srcs[@]}"})
 
 # Default to both CLIs when no target flag was given, like install-plugins.sh.
 if [ ${#TARGET_DIRS[@]} -eq 0 ]; then
@@ -305,6 +322,9 @@ for ti in "${!TARGET_DIRS[@]}"; do
       fi
     elif [ -e "$dst" ]; then
       backup="$dst.backup.$(date +%Y%m%d-%H%M%S)"
+      # two runs in the same second must not collide: add a counter
+      n=1; base_backup="$backup"
+      while [ -e "$backup" ] || [ -L "$backup" ]; do backup="$base_backup-$n"; n=$((n+1)); done
       if $DRY_RUN; then
         echo "would back up existing: $dst -> $backup"
       else
@@ -342,6 +362,9 @@ $DRY_RUN || {
 if $WITH_PLUGINS; then
   echo
   echo "==> Whole plugins (install-plugins.sh)"
+  if $CUSTOM_TARGET && [ ${#PLUGIN_ARGS[@]} -eq 0 ]; then
+    echo "note: --target only moves skills; plugins install into both CLIs (use --claude or --copilot to narrow)" >&2
+  fi
   $DRY_RUN && PLUGIN_ARGS+=("--dry-run")
   "$REPO_ROOT/install-plugins.sh" ${PLUGIN_ARGS[@]+"${PLUGIN_ARGS[@]}"}
 fi
