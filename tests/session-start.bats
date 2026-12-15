@@ -66,3 +66,13 @@ init_repo() {
   [ "$status" -eq 0 ]
   [ -z "$output" ]
 }
+
+@test "finds the carry-forward when the session starts in a subdirectory" {
+  init_repo
+  touch carry-forwards/2026-01-10-root.md
+  mkdir -p src/deep
+  cd src/deep
+  run bash "$HOOK" session-start
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"carry-forwards/2026-01-10-root.md"* ]]
+}

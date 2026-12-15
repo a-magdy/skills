@@ -24,6 +24,8 @@ fi
 # session-resume uses). Only names made of safe characters are considered, so a
 # crafted filename cannot smuggle text into the session context.
 latest=""
+# Look from the repo root, so a session started in a subdirectory still finds it.
+cd "$(git rev-parse --show-toplevel)" 2>/dev/null || exit 0
 for f in carry-forwards/*.md; do
   [ -f "$f" ] || continue
   case "$f" in *[!A-Za-z0-9._/-]*) continue ;; esac
