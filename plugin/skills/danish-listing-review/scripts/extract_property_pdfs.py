@@ -7,7 +7,7 @@ critical roof failure reads exactly like a cosmetic crack. This script samples t
 colours in page draw order and zips them against the numbered defect rows.
 
 Usage:
-    python extract_property_pdfs.py <pdf-or-directory> [--outdir DIR] [--quiet]
+    python3 extract_property_pdfs.py <pdf-or-directory> [--outdir DIR] [--quiet]
 
 Outputs into --outdir (default ./extracted):
     <name>.txt          page-delimited text
@@ -478,7 +478,7 @@ def main() -> int:
         sys.stderr.write(f"not found: {target}\n")
         return 1
 
-    pdfs = sorted(target.glob("*.pdf")) if target.is_dir() else [target]
+    pdfs = sorted(p for p in target.iterdir() if p.suffix.lower() == ".pdf") if target.is_dir() else [target]
     if not pdfs:
         sys.stderr.write(f"no PDFs in {target}\n")
         return 1
