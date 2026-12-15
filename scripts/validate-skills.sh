@@ -74,6 +74,22 @@ PY
 cmp -s plugin/hooks/hooks.json plugin/com.github.copilot/hooks/hooks.json \
   || err "plugin/hooks/hooks.json and plugin/com.github.copilot/hooks/hooks.json differ"
 
+# 5b. The two marketplace files must be identical, and the two plugin manifests must
+#     agree on name, license and author (their versions are checked by sync-version.sh).
+cmp -s marketplace.json .claude-plugin/marketplace.json \
+  || err "marketplace.json and .claude-plugin/marketplace.json differ"
+python3 - <<'PY' || fail=1
+import json, sys
+a = json.load(open("plugin/plugin.json"))
+b = json.load(open("plugin/.claude-plugin/plugin.json"))
+bad = 0
+for key in ("name", "license", "author"):
+    if a.get(key) != b.get(key):
+        print(f"ERROR: plugin/plugin.json and plugin/.claude-plugin/plugin.json disagree on {key}", file=sys.stderr)
+        bad = 1
+sys.exit(bad)
+PY
+
 # 6. Privacy: no real home paths, and session handoffs stay untracked.
 #    Placeholders such as /Users/<name> and the fictional /Users/jane are allowed.
 if git ls-files -z | xargs -0 grep -nIE '/(Users|home)/[a-z][a-z0-9_-]+' 2>/dev/null \

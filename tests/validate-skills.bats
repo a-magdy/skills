@@ -118,3 +118,15 @@ add_skill() {
   [ "$status" -eq 1 ]
   [[ "$output" == *"evals/evals.json is missing"* ]]
 }
+
+@test "rejects manifest pairs that drift apart" {
+  sed -i.bak 's/"license": "MIT"/"license": "Apache-2.0"/' plugin/plugin.json && rm plugin/plugin.json.bak
+  run ./scripts/validate-skills.sh
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"disagree on license"* ]]
+  git checkout -q -- plugin/plugin.json
+  printf '\n' >> marketplace.json
+  run ./scripts/validate-skills.sh
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"marketplace.json and .claude-plugin/marketplace.json differ"* ]]
+}
