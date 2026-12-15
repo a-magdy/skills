@@ -28,6 +28,7 @@ skills/
 ├─ plugins.list               ← whole-plugin manifest (pipe-delimited)
 ├─ apm.yml, apm.lock.yaml     ← APM manifest and lockfile (pinned commits + hashes)
 ├─ VERSION                    ← single source of truth for the version
+├─ .github/workflows/         ← validate (CI), apm-update (monthly), stale (weekly); dependabot.yml
 ├─ SECURITY.md, CONTRIBUTING.md   ← public-repo policy docs (PR template in .github/)
 ├─ scripts/
 │   ├─ sync-version.sh        ← stamps VERSION into every manifest
@@ -164,6 +165,6 @@ This repo is public. Never commit personal or environment-specific data:
 - **One `.agents/skills` source is enough.** `apm install`'s `.claude/skills` and `.agents/skills` outputs are byte-identical for plain `SKILL.md` skills, so `apm.yml` targets only `copilot`. Caveat: a skill shipping agent-specific files could differ per target — none here do.
 - **The lockfile is tied to the APM version that wrote it.** An older `apm` can report a "content hash mismatch" on a package whose pinned commit and per-file hashes are unchanged, because the bundle hash is computed differently. Check `apm --version` against `apm_version` in `apm.lock.yaml` before treating it as tampering, and do not run `apm install --update` just to get past it.
 - **`--check` statuses:** `WRONG` is a link into a different checkout, `INVALID` a link whose target has no `SKILL.md`, `COPY` a real directory that never picks up repo changes, `DUPLICATE` an own skill linked alongside the plugin.
-- **Copilot CLI ignores manual-only skills when the model looks them up.** Skills with `disable-model-invocation: true` work when the user types `/name` at the start of a prompt, but not via "use the X skill" (github/copilot-cli#4438, open as of 2026-09-29).
+- **Copilot CLI ignores manual-only skills when the model looks them up.** Skills with `disable-model-invocation: true` work when the user types `/name` at the start of a prompt, but not via "use the X skill" (github/copilot-cli#4438, open when last checked on 2026-09-29; re-check before relying on it).
 - **VS Code reads `~/.claude/skills` as well as `~/.copilot/skills`.** A skill linked into both may be listed twice in VS Code; the CLIs are unaffected.
 - **Plugin CLI verbs** (both `copilot` and `claude`): `plugin list|install|uninstall|update|enable|disable`, `plugin marketplace add|remove`. `uninstall` takes one name at a time (`plugin` or `plugin@marketplace`).

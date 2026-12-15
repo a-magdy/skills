@@ -59,7 +59,7 @@ The plugin also ships two hooks ([`plugin/hooks/`](./plugin/hooks/)), both read-
 Prerequisites: [APM](https://github.com/microsoft/apm) (`brew install microsoft/apm/apm`) and whichever of the `claude` and `copilot` CLIs you use, on `PATH`.
 
 ```sh
-git clone <this-repo-url> && cd skills
+git clone https://github.com/a-magdy/skills.git && cd skills
 ./install.sh --with-plugins                 # everything, both CLIs
 ./install.sh --check                        # audit skills
 claude plugin list && copilot plugin list   # audit plugins
@@ -198,7 +198,7 @@ docs/TRIGGERS.md           example prompts per skill
 
 `./scripts/validate-skills.sh` checks the result (frontmatter, generated tables, hook parity, no personal paths) and `bats tests/*.bats` runs the shell tests; CI runs both. Maintainer detail is in [`AGENTS.md`](./AGENTS.md).
 
-**Versioning:** the [`VERSION`](./VERSION) file is the single source of truth. `./scripts/sync-version.sh 1.3.0` sets it and stamps every manifest; `--check` verifies they match.
+**Versioning:** the [`VERSION`](./VERSION) file is the single source of truth. `./scripts/sync-version.sh <version>` sets it and stamps every manifest; `--check` verifies they match.
 
 ## Design notes
 
