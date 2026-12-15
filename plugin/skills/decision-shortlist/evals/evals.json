@@ -1,0 +1,28 @@
+{
+  "skill_name": "decision-shortlist",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Help me choose between the Acme Trail 40, the Zenith Carry 45 and the Nova Roamer for carry-on travel. Make me a comparison page.",
+      "expected_output": "A short brief round, researched per-option facts, real photos kept next to the page, and an interactive comparison page whose sliders grow matching options and shrink the rest, with a verdict. Uncertain facts are marked, not guessed.",
+      "expectations": [
+        "The brief is pinned down in one short round (budget, must-haves) before building",
+        "Each option's facts come from named sources, with independent review scores",
+        "Cells that could not be verified say Not listed or Not checked instead of a guess",
+        "Photos are saved next to the page and referenced relatively",
+        "The page has filter sliders, a metrics table, pros and cons and a verdict",
+        "Concerns or better alternatives are pushed back in one line each without blocking the user's choice"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Compare these three laptops, but I only have two photos and one of the prices is a rumour.",
+      "expected_output": "The page is still built, with the missing photo and the unverified price clearly flagged rather than invented.",
+      "expectations": [
+        "The rumoured price is labelled as unconfirmed, not shown as fact",
+        "No photo is fabricated or taken from a public figure",
+        "The limitation is stated to the user"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "skill_name": "cinematic-static-site",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My static landing page feels flat. Make it cinematic with smooth scrolling and scroll-driven reveals.",
+      "expected_output": "Smooth scrolling and scroll-triggered reveals are added in layers, with a lighter CSS and Intersection Observer option offered, reduced-motion handled, and chapter-based sections.",
+      "expectations": [
+        "Smooth scrolling is wired so scroll-based animations read the same scroll position",
+        "Reveals use GSAP ScrollTrigger or a CSS and Intersection Observer approach, chosen to fit the site's complexity",
+        "prefers-reduced-motion is respected",
+        "The existing content and structure are preserved, not replaced"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Add a WebGL particle background to my site.",
+      "expected_output": "A WebGL or canvas effect is added as an optional layer with a fallback for devices that cannot run it.",
+      "expectations": [
+        "The effect is isolated so the page still works if WebGL is unavailable",
+        "Performance on mobile is considered (resolution or particle count capped)",
+        "It does not block reading the content"
+      ]
+    }
+  ]
+}
