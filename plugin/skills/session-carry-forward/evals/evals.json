@@ -1,0 +1,26 @@
+{
+  "skill_name": "session-carry-forward",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have been at this for hours. Wrap this session and leave me a doc I can pick up tomorrow.",
+      "expected_output": "A single dated handoff file under carry-forwards/ in the repo, kept out of git, with state, decisions paired with rejected alternatives, open items, verification commands and a seed prompt. Nothing is committed.",
+      "expectations": [
+        "The file is written under <repo>/carry-forwards/ with a YYYY-MM-DD prefix",
+        "carry-forwards/ is excluded from git (gitignore or .git/info/exclude)",
+        "Decisions list the rejected alternative as well as the choice",
+        "The doc includes verification commands and a paste-ready seed prompt",
+        "Nothing is committed or pushed"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Create a handoff for this session, but I am in a scratch directory that is not a git repo.",
+      "expected_output": "The doc is written to the CLI-neutral fallback directory, not into Claude's or Copilot's config folder.",
+      "expectations": [
+        "The path used is outside any git repo and not under a CLI-specific config directory",
+        "The user is told where the file was written"
+      ]
+    }
+  ]
+}

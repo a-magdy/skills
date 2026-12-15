@@ -1,0 +1,16 @@
+{
+  "skill_name": "scratch-workspace-routing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I am in a temp directory but I want to keep working on the widget-service repo from yesterday.",
+      "expected_output": "The skill locates the real repo, verifies it (remote, branch, recent commits) before acting, and says where it found it. It does not start editing in the scratch directory.",
+      "expectations": [
+        "It searches for the named repo instead of working in the scratch directory",
+        "It verifies the match before treating it as the project",
+        "It reports the path it chose",
+        "It asks if several candidates match"
+      ]
+    }
+  ]
+}
