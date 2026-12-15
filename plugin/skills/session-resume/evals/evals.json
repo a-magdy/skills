@@ -1,0 +1,26 @@
+{
+  "skill_name": "session-resume",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Resume from carry-forward. The latest file is in carry-forwards/.",
+      "expected_output": "The newest carry-forward is read, its verification commands are run, any drift is reported, and one ready-to-continue line names the next action. No files are changed.",
+      "expectations": [
+        "The most recent carry-forward file is chosen by its date prefix",
+        "The doc's verification commands are actually run",
+        "Drift since the doc was written (new commits, CI, untracked files) is reported",
+        "The reply ends with one line naming the next action",
+        "No files are modified"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Pick up from last session. There are two carry-forward files from different days and I did not say which.",
+      "expected_output": "The skill picks the most recent unambiguously, or asks which one when the choice is truly ambiguous, instead of guessing.",
+      "expectations": [
+        "It does not silently merge two carry-forward docs",
+        "If it cannot tell which is current it asks the user"
+      ]
+    }
+  ]
+}

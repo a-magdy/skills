@@ -1,0 +1,26 @@
+{
+  "skill_name": "decision-log",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In this repo we just settled on Postgres over MySQL because we need JSONB and row-level security. Log this decision.",
+      "expected_output": "A new entry is added to the project's DECISIONS.md (or docs/decisions/ if that directory exists) recording Postgres chosen, MySQL rejected, the reason and the consequences.",
+      "expectations": [
+        "The entry names the chosen option and the rejected alternative",
+        "The entry states the reason and at least one consequence",
+        "The entry carries an absolute date (YYYY-MM-DD)",
+        "An existing log file's style is matched rather than replaced"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Add to the decision log that we dropped the GraphQL layer. There is already a docs/decisions/ folder with ADR files.",
+      "expected_output": "A new dated file is created inside docs/decisions/ in the existing ADR style; DECISIONS.md is not created.",
+      "expectations": [
+        "The decision is written to a new file under docs/decisions/",
+        "The file name follows YYYY-MM-DD-<slug>.md",
+        "No DECISIONS.md is created at the repo root"
+      ]
+    }
+  ]
+}

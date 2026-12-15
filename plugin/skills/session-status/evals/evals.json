@@ -1,0 +1,26 @@
+{
+  "skill_name": "session-status",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Is it safe to close this session?",
+      "expected_output": "A yes or no on the first line, then the specific blockers (dirty tree, unpushed commits, in-flight CI) if any. Nothing is written.",
+      "expectations": [
+        "The first line is a clear yes or no",
+        "Uncommitted changes and unpushed commits are checked",
+        "The branch's upstream is used to count unpushed commits, not an assumed origin/<branch>",
+        "An empty `jobs` listing is not treated as proof that nothing is running",
+        "No file is created"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Summarize so far.",
+      "expected_output": "A short running summary of what was done, what is in progress and what is next, printed in the reply only.",
+      "expectations": [
+        "The summary is printed, not written to a file",
+        "It separates done, in-progress and next items"
+      ]
+    }
+  ]
+}
