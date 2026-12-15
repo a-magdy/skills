@@ -74,7 +74,7 @@ failure reads exactly like a cosmetic crack. You must decode the icons.
 Use the bundled script, which handles this:
 
 ```bash
-python scripts/extract_property_pdfs.py <pdf-or-directory> [--outdir DIR]
+python3 scripts/extract_property_pdfs.py <pdf-or-directory> [--outdir DIR]
 ```
 
 It auto-detects document type, pulls the text, decodes each defect's severity by sampling
@@ -184,7 +184,7 @@ that break-even number is often the most sobering line in the whole report.
 The script does the arithmetic:
 
 ```bash
-python scripts/property_finance.py --price 4000000 --down 200000 --rate 4.0 \
+python3 scripts/property_finance.py --price 4000000 --down 200000 --rate 4.0 \
     --boliglaan-rate 6.5 --ejerudgift 3200 --json
 ```
 

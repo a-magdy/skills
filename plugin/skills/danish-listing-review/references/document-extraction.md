@@ -150,7 +150,7 @@ altan  elevator  carport  garage  p-plads  udhus  tilbygning  krybekælder
 ## Running the script
 
 ```bash
-python scripts/extract_property_pdfs.py /path/to/pdfs --outdir ./extracted
+python3 scripts/extract_property_pdfs.py /path/to/pdfs --outdir ./extracted
 ```
 
 It accepts a single PDF or a directory, auto-detects document type from the content, and

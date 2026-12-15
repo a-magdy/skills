@@ -107,8 +107,10 @@ The gallery itself should be well-designed — it sets the tone for the explorat
 
 #### Gallery tile anatomy
 
+Link to `variant-name/index.html`, not the bare folder: opened from disk (`file://`), a folder link shows a directory listing instead of the page.
+
 ```html
-<a class="tile" href="variant-name/" data-slug="variant-name">
+<a class="tile" href="variant-name/index.html" data-slug="variant-name">
   <div class="tile-frame">
     <span class="tile-num">01</span>
     <div class="tile-preview preview-variant-name">
@@ -210,7 +212,7 @@ Below is a minimal gallery page you can adapt. It uses no dependencies — just 
 
   <div class="tiles">
     <!-- Repeat for each variant -->
-    <a class="tile" href="variant-name/">
+    <a class="tile" href="variant-name/index.html">
       <div class="tile-preview" style="background: #1a1a2e; color: #e0e0e0;">
         <span style="font-size: 1.4rem; font-weight: 600;">Variant Name</span>
       </div>

@@ -240,7 +240,7 @@ set caps there.
 ## Script usage
 
 ```bash
-python scripts/property_finance.py \
+python3 scripts/property_finance.py \
     --price 4000000 --down 200000 --rate 4.0 --term 30 \
     --boliglaan-rate 6.5 --boliglaan-term 20 \
     --ejerudgift 3200 \

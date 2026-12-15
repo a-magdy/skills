@@ -9,7 +9,7 @@ one. This script recomputes on the buyer's basis and shows the delta.
 Everything unknown stays unknown rather than being guessed.
 
 Usage (illustrative figures only — substitute the real ones):
-    python property_finance.py --price 4000000 --down 200000 --rate 4.0 \
+    python3 property_finance.py --price 4000000 --down 200000 --rate 4.0 \
         --ejerudgift 3200 --tax-base-value 2500000 --tax-base-land 1400000 \
         --kommune-permille 6.3 --remediation 500000 --json
 
