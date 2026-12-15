@@ -55,6 +55,15 @@ run_soft() {
   "$@" || echo "  (already present or non-fatal — continuing)"
 }
 
+# Refresh the own plugin. A failure here is not fatal (the plugin is installed),
+# but it must not read as success: the user may be left on an older version.
+update_warnings=0
+run_update() {
+  if $DRY_RUN; then echo "  would run: $*"; return 0; fi
+  echo "  + $*"
+  "$@" || { echo "  WARNING: plugin update failed; the installed version may be older than this checkout"; update_warnings=$((update_warnings+1)); }
+}
+
 # Register a marketplace unless the CLI already knows one by that name. An
 # existing registration is left alone, so a marketplace added from a local
 # checkout (for working on the plugin) is not re-pointed at GitHub.
@@ -133,7 +142,7 @@ while IFS= read -r line || [ -n "$line" ]; do
         if run copilot plugin install "${plugin}@${mp_name}"; then
           installed=$((installed+1))
           # Pick up changes pulled into this checkout since the last install.
-          if $own; then run_soft copilot plugin update "${plugin}@${mp_name}"; fi
+          if $own; then run_update copilot plugin update "${plugin}@${mp_name}"; fi
         else
           echo "  ERROR: install failed for $plugin on copilot"; failed=$((failed+1))
         fi
@@ -143,7 +152,7 @@ while IFS= read -r line || [ -n "$line" ]; do
         if run claude plugin install "${plugin}@${mp_name}"; then
           installed=$((installed+1))
           # Pick up changes pulled into this checkout since the last install.
-          if $own; then run_soft claude plugin update "${plugin}@${mp_name}"; fi
+          if $own; then run_update claude plugin update "${plugin}@${mp_name}"; fi
         else
           echo "  ERROR: install failed for $plugin on claude"; failed=$((failed+1))
         fi
@@ -157,4 +166,5 @@ while IFS= read -r line || [ -n "$line" ]; do
 done < "$LIST_FILE"
 
 echo "Done. $installed installed, $skipped skipped, $failed failed."
+[ "$update_warnings" -eq 0 ] || echo "WARNING: $update_warnings plugin update(s) failed; see above."
 [ "$failed" -eq 0 ] || exit 1
