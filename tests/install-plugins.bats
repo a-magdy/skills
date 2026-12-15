@@ -19,6 +19,7 @@ setup() {
     cat > "$BIN/$cli" <<'STUB'
 #!/usr/bin/env bash
 echo "$(basename "$0") $*" >> "$LOG"
+if [ "$2" = "update" ] && [ -n "${FAIL_UPDATE:-}" ]; then exit 1; fi
 if [ "$1 $2 $3" = "plugin marketplace list" ]; then
   printf '%s\n' $REGISTERED
 fi
@@ -102,4 +103,13 @@ STUB
   run bash "$FIXTURE/install-plugins.sh"
   [ "$status" -eq 0 ]
   grep -qx "claude plugin marketplace add $FIXTURE" "$LOG"
+}
+
+@test "a failed plugin update is reported, not hidden" {
+  printf '{\n  "name": "tools-marketplace"\n}\n' > "$FIXTURE/marketplace.json"
+  export FAIL_UPDATE=1
+  run bash "$FIXTURE/install-plugins.sh"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"WARNING: plugin update failed"* ]]
+  [[ "$output" == *"WARNING: 2 plugin update(s) failed"* ]]
 }
