@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Example Shortlist</title>
+<meta name="claude:search" content="Example product shortlist. Compares options with filter sliders that grow or shrink each one, cards with pros and cons, a metrics table and a verdict. Replace this text: two to four sentences on what the page compares, with no personal details.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@600;800&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Decision Shortlist template (generic). Edit only the DATA block in the script.
+/* Decision Shortlist template (generic). Edit only the DATA block in the script, the <title> and the claude:search text.
    VOICE: calm buying guide. IDEA: a shop-shelf card per option; matches step forward.
    COLOUR: tokens below with light-dark(); swap --accent/--water per category if you like.
    TYPE: Schibsted Grotesk + Inter. LAYOUT: header, lineup, filters, cards, head-to-head, picks, metrics, mentions, footer. */
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;--ratio:1;
   --bg:light-dark(#eef5f8,#0d1a20);--surface:light-dark(#ffffff,#132630);--stage:light-dark(#e1eef3,#1a323d);
   --ink:light-dark(#0f2530,#e4f0f4);--muted:light-dark(#506570,#93abb5);--line:light-dark(#d3e2e8,#24414d);
   --accent:light-dark(#0a6d8f,#5cc2e0);--accent-soft:light-dark(#dcf0f7,#163d4b);
@@ -32,6 +33,7 @@ header{display:grid;gap:10px}
 .theme{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
 .theme button{font:600 13px var(--font-body);color:var(--muted);background:none;border:0;border-radius:999px;padding:8px 14px;min-height:36px;cursor:pointer}
 .theme button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
+.switches{display:flex;flex-wrap:wrap;gap:8px}.cur button{min-width:44px}.theme[hidden]{display:none}
 header p{margin:0;max-width:70ch;color:var(--muted)}
 .lede{color:var(--ink)!important;font-size:17px}
 a{color:var(--accent)}
@@ -47,7 +49,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 /* lineup */
 .lineup{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
 .lineup a{flex:1 1 112px;max-width:240px;transition:flex-grow .35s ease,opacity .25s,border-color .25s;display:grid;gap:4px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px}
-.lineup .art{aspect-ratio:1;background:var(--stage);border-radius:10px}
+.lineup .art{aspect-ratio:var(--ratio);background:var(--stage);border-radius:10px}
 .lineup span{font-size:14px;font-weight:600;line-height:1.3}
 .lineup small{font-size:13px;color:var(--muted);white-space:nowrap}
 
@@ -72,7 +74,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .opts{display:grid;gap:18px}
 .opt{display:grid;grid-template-columns:260px minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;scroll-margin-top:16px;transition:box-shadow .25s,border-color .25s}
 .side{background:var(--stage);padding:16px;display:grid;gap:10px;align-content:start}
-.side .art{aspect-ratio:1;border-radius:12px;background:var(--surface)}
+.side .art{aspect-ratio:var(--ratio);border-radius:12px;background:var(--surface)}
 .side .type{font-size:13px;color:var(--muted);text-align:center}
 .shop-links{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center}
 .shop-links a{font-size:14px;font-weight:600;text-decoration:none}.shop-links a:hover{text-decoration:underline}
@@ -112,11 +114,14 @@ ul{margin:0;padding-left:18px;display:grid;gap:3px}li{font-size:15px}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
 thead th{font-family:var(--font-display);font-size:14px;font-weight:600;background:var(--stage);vertical-align:bottom}
-thead .art{width:56px;height:56px;margin-bottom:6px;border-radius:8px;background:var(--surface)}
+thead .art{width:64px;height:auto;aspect-ratio:var(--ratio);margin-bottom:6px;border-radius:8px;background:var(--surface)}
+thead .art.photo{padding:2px}
 tbody th{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
 td{font-variant-numeric:tabular-nums}
 tr.group th{background:var(--bg);color:var(--accent);padding-top:14px}
 tr:last-child td,tr:last-child th{border-bottom:none}
+tbody tr:not(.group) th,thead td:first-child{position:sticky;left:0;z-index:1;background:var(--surface)}
+@media (max-width:600px){#h2h table{min-width:0!important}#h2h td,#h2h th{padding:10px 8px}tbody tr:not(.group) th{white-space:normal;width:112px;min-width:112px}}
 .best{color:var(--accent);font-weight:600}.no{color:var(--muted)}.bad{color:var(--warn)}
 .hm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:0;padding:0;list-style:none}
 .hm li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:2px}
@@ -151,7 +156,7 @@ td,th{transition:opacity .25s}
 .chip[hidden]{display:none}
 .lineup .chip{justify-self:start;font-size:12px;padding:2px 7px}
 @media (prefers-reduced-motion:reduce){.lineup a,.opt,td,th{transition:none}}
-@media (max-width:860px){.sliders{grid-template-columns:repeat(2,minmax(0,1fr))}.opt{grid-template-columns:minmax(0,1fr)}.side .art{max-width:220px;margin:0 auto;width:100%}.cols,.pc-grid{grid-template-columns:minmax(0,1fr)}.verdict{grid-template-columns:repeat(2,minmax(0,1fr))}.info{padding:18px 16px}}
+@media (max-width:860px){.sliders{grid-template-columns:repeat(2,minmax(0,1fr))}.opt{grid-template-columns:minmax(0,1fr)}.side .art{max-width:280px;margin:0 auto;width:100%}.cols,.pc-grid{grid-template-columns:minmax(0,1fr)}.verdict{grid-template-columns:repeat(2,minmax(0,1fr))}.info{padding:18px 16px}}
 @media (max-width:520px){.lineup a{flex-basis:100px}.lineup span{font-size:13px}.sliders,.verdict{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -160,10 +165,13 @@ td,th{transition:opacity .25s}
   <header>
     <div class="head-row">
       <span class="kicker" id="kicker"></span>
-      <div class="theme" role="group" aria-label="Colour theme">
-        <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
-        <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
-        <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+      <div class="switches">
+        <div class="theme cur" id="cur" role="group" aria-label="Currency" hidden></div>
+        <div class="theme" role="group" aria-label="Colour theme">
+          <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+          <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+        </div>
       </div>
     </div>
     <h1 id="title"></h1>
@@ -213,12 +221,18 @@ td,th{transition:opacity .25s}
    DATA: the only part to edit for a new shortlist.
    Text fields are escaped. Inside them, **bold** and [label](https://url) are supported.
    Option order here is the order everywhere: tiles, cards, table columns.
-   Slider kinds:
+   Slider kinds (an option's value is read from v[slider id]):
      cat   - 3-stop categorical with "Any" in the middle; option value must equal keys[i]
      level - needs ladder; each level after the first names a grade key (0 miss, 1 partial, 2 full)
      min   - "at least"; optional soft tolerance (a near miss shows a grey chip instead of shrinking)
-     score - "at least", ignored while at default; options with null drop out as "No expert score"
+     score - "at least", ignored while at default; start min at the lowest score on the page. If an option's score
+             is null, a "Keep options with no score yet" checkbox appears by itself, ticked
      max   - "up to" (budget, weight); put these last
+   Optional fields:
+     currency   - { base, rates } adds a currency switch. rates = units per 1 base, base included. Write every amount as
+                  "1,275 kr", "800 USD" or "0.25 to 0.95 EUR"; write the rates note as "USD 0.14" so it isn't converted
+     photoRatio - "3/2" for wide products such as cars; default is square
+     priceMax   - on an option whose final price is a range; it shows "249–320 kr" and a grey chip when only part fits
    ============================================================ */
 const DATA = {
   topic: "example",
@@ -228,6 +242,7 @@ const DATA = {
   basis: "Prices are the lowest local price before shipping. Scores are from one named independent tester; options it hasn't reviewed say so.",
   person: "them",
   noun: "options",
+  currency: { base: "DKK", rates: { DKK: 1, USD: 0.14, EUR: 0.134 } },
   sliders: [
     { id: "type", kind: "cat", label: "Type", stops: ["Countertop", "Any", "Handheld"], keys: ["top", null, "hand"], miss: ["Not countertop", null, "Not handheld"] },
     { id: "needs", kind: "level", label: "Needs", levels: [
@@ -236,7 +251,7 @@ const DATA = {
       { label: "Advanced", key: "special", partial: "Partial special support", miss: "No special parts listed" } ] },
     { id: "cap", kind: "min", label: "Capacity, at least", min: 100, max: 600, step: 50, unit: " ml", soft: 50, softMsg: "{d} smaller", miss: "Too small", ends: ["Any", "600 ml"] },
     { id: "ease", kind: "min", label: "Easy to use, at least", min: 1, max: 5, step: 1, names: ["", "Any", "Fair", "OK", "Easy", "Very easy"], miss: "Harder to use", ends: ["Any", "Very easy"] },
-    { id: "score", kind: "score", label: "Expert score, at least", min: 2, max: 5, step: 1, unit: " stars", miss: "Lower score", none: "No expert score", ends: ["Any", "5 stars"] },
+    { id: "score", kind: "score", label: "Expert score, at least", min: 4, max: 5, step: 1, unit: " stars", miss: "Lower score", none: "No expert score yet", ends: ["Any", "5 stars"] },
     { id: "price", kind: "max", label: "Budget, up to", min: 200, max: 900, step: 25, unit: " kr", miss: "Over budget", ends: ["200 kr", "900 kr"] }
   ],
   note: "Matching options grow and get an outline. One that breaks a limit shrinks to a compact row. A near miss keeps its size with a grey label. Filters stick: they are saved in the page address and remembered in this browser. “Easy to use” is my rating from reviews.",
@@ -255,16 +270,16 @@ const DATA = {
       art: { shape: "wand", body: "#26365c", trim: "#9fb6d9" }, photos: [],
       links: [{ t: "Compare prices →", u: "https://example.com" }],
       badges: [{ t: "Best value" }],
-      specs: ["capacity **250 ml**", "**3** settings", "expert **5/5**"],
+      specs: ["capacity **250 ml**", "**3** settings", "expert **4/5**"],
       why: ["Cordless", "Comfortable grip"], good: ["Refill mid-use likely"],
       verdict: "Top-rated handheld at a good price.",
       pros: ["Portable", "Easy grip"], cons: ["Small tank"],
       sources: [{ t: "Example tester review", u: "https://example.com" }],
-      v: { type: "hand", gentle: 1, special: 2, cap: 250, ease: 5, score: 5, price: 499 } },
-    { id: "gamma", name: "Example Gamma Mini", short: "Gamma Mini", price: 249, where: "Marketplace, one listing", kindLabel: "Handheld, rechargeable",
+      v: { type: "hand", gentle: 1, special: 2, cap: 250, ease: 5, score: 4, price: 499 } },
+    { id: "gamma", name: "Example Gamma Mini", short: "Gamma Mini", price: 249, priceMax: 320, where: "Marketplace, one listing; price depends on the bundle", kindLabel: "Handheld, rechargeable",
       art: { shape: "box", body: "#c9b3dc", trim: "#7a5a9c" }, photos: [],
       links: [{ t: "Marketplace →", u: "https://example.com" }],
-      badges: [{ t: "Least proven", warn: true }],
+      badges: [{ t: "Not scored yet", warn: true }],
       specs: ["capacity **200 ml**", "**4** modes", "buyers **4.3/5** (20,000)"],
       why: ["Cheapest"], good: ["No expert review found", "Specs marked (est.) are estimates"],
       verdict: "A low-risk trial; thin evidence.",
@@ -284,32 +299,62 @@ const DATA = {
       { label: "Type", cells: ["Countertop", "Handheld", "Handheld"] },
       { label: "Capacity", cells: [["600 ml", "best"], "250 ml", ["200 ml", "bad"]] } ] },
     { group: "Reviews & buying", rows: [
-      { label: "Expert score", cells: [["5/5", "best"], ["5/5", "best"], ["Not reviewed", "no"]] },
-      { label: "Best price", cells: ["799 kr", "499 kr", ["249 kr", "best"]] } ] }
+      { label: "Expert score", cells: [["5/5", "best"], "4/5", ["Not scored yet", "no"]] },
+      { label: "Best price", cells: ["799 kr", "499 kr", ["249–320 kr", "best"]] } ] }
   ],
   tableNote: "Highlighted cells are best in their row, warning-coloured ones the weakest. “Not listed” means the maker doesn't say.",
   mentions: { intro: "Looked at but left off the shortlist. Prices checked 1 January 2027.", items: [
     { name: "Example Delta", price: "999 kr", why: "Pricier sibling with nothing the brief needs." },
     { name: "Example Epsilon", price: "199 kr", why: "No independent test found." } ] },
-  footer: ["Prices checked on 1 January 2027 at [Example price site](https://example.com), before shipping.", "Sources: the tester and shop pages linked on each card."]
+  footer: ["Prices checked on 1 January 2027 at [Example price site](https://example.com), before shipping.", "Currencies use fixed sample rates: DKK 1 = USD 0.14 or EUR 0.134.", "Sources: the tester and shop pages linked on each card."]
 };
+
 
 /* ============================================================
    Engine: no need to edit below for a new shortlist.
    ============================================================ */
 const $ = function (id) { return document.getElementById(id); };
+/* Currency. Amounts written as "1,275 kr", "800 USD" or "0.25 to 0.95 EUR" in any text become switchable when
+   DATA.currency is set. Use a comma for thousands and a point for decimals. Without DATA.currency nothing changes. */
+const MON = DATA.currency || null, BASE = MON ? MON.base : null, UNIT = { DKK: "kr" };
+const SYM = { USD: "$", EUR: "€", GBP: "£" };
+function unit(c) { return UNIT[c] || c; }
+const CODES = MON ? Object.keys(MON.rates) : [], CODE_OF = {};
+CODES.forEach(function (c) { CODE_OF[unit(c)] = c; CODE_OF[c] = c; });
+const MONEY_RE = MON ? new RegExp("(\\d[\\d,]*(?:\\.\\d+)?)(?:(–| to )(\\d[\\d,]*(?:\\.\\d+)?))? (" + Object.keys(CODE_OF).join("|") + ")\\b", "g") : null;
+let CUR = BASE;
+function amount(n, from) {
+  if (from === CUR) return { v: n, d: Number.isInteger(n) ? 0 : 2 };
+  const v = n / MON.rates[from] * MON.rates[CUR];
+  return { v: v, d: v !== 0 && Math.abs(v) < 10 ? 2 : 0 };
+}
+function num(a) { return a.v.toLocaleString("en-GB", { minimumFractionDigits: a.d, maximumFractionDigits: a.d }); }
+function show(a, b, sep, from) {
+  const sym = SYM[CUR] || "", tail = sym ? "" : " " + unit(CUR);
+  return sym + num(amount(a, from)) + (b == null ? "" : sep + sym + num(amount(b, from))) + tail;
+}
+function money(t) {
+  if (!MON) return t;
+  return t.replace(MONEY_RE, function (m, a, sep, b, c) {
+    const from = CODE_OF[c], A = +a.replace(/,/g, ""), B = b ? +b.replace(/,/g, "") : null;
+    return '<span class="m" data-a="' + A + '"' + (B == null ? "" : ' data-b="' + B + '" data-s="' + sep + '"') + ' data-c="' + from + '">' + show(A, B, sep, from) + "</span>";
+  });
+}
+function repaint() {
+  document.querySelectorAll(".m").forEach(function (e) { e.textContent = show(+e.dataset.a, e.dataset.b == null ? null : +e.dataset.b, e.dataset.s, e.dataset.c); });
+}
 function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 function md(t) {
-  return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+  return money(esc(t)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
 }
 function list(items, cls) { return '<ul' + (cls ? ' class="' + cls + '"' : "") + ">" + (items || []).map(function (i) { return "<li>" + md(i) + "</li>"; }).join("") + "</ul>"; }
 function links(arr) { return (arr || []).map(function (l) { return '<a href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.t) + "</a>"; }).join(""); }
 const OPTS = DATA.options, BYID = {};
 OPTS.forEach(function (o) { BYID[o.id] = o; });
-function kr(n) { return n.toLocaleString("da-DK") + " kr"; }
+const PRICE_UNIT = BASE ? " " + unit(BASE) : (DATA.priceUnit || " kr");
+function kr(n, hi) { return money(esc(n.toLocaleString("en-GB") + (hi ? "–" + hi.toLocaleString("en-GB") : "") + PRICE_UNIT)); }
 
-/* fallback drawings when an option has no photos */
 function draw(a) {
   a = a || { shape: "box", body: "#e6edf0", trim: "#0a6d8f" };
   const sh = '<ellipse cx="100" cy="183" rx="60" ry="7" fill="rgba(0,0,0,.14)"/>';
@@ -334,23 +379,27 @@ function photo(o, i) { const p = o.photos[i]; return '<img src="' + esc(p[0]) + 
 function art(o) { return o.photos && o.photos.length ? '<div class="art photo">' + photo(o, 0) + "</div>" : '<div class="art">' + draw(o.art) + "</div>"; }
 
 /* ---------- render ---------- */
+if (DATA.photoRatio) document.documentElement.style.setProperty("--ratio", DATA.photoRatio);
 document.title = DATA.title;
 $("kicker").textContent = DATA.kicker; $("title").textContent = DATA.title;
 $("brief").textContent = DATA.brief; $("basis").textContent = DATA.basis;
 $("filter-note").textContent = DATA.note; $("metrics-note").textContent = DATA.tableNote || "";
 
 $("lineup").innerHTML = OPTS.map(function (o) {
-  return '<a href="#' + esc(o.id) + '" data-opt="' + esc(o.id) + '">' + art(o) + "<span>" + esc(o.short || o.name) + "</span><small>" + kr(o.price) + '</small><span class="chip" hidden></span></a>';
+  return '<a href="#' + esc(o.id) + '" data-opt="' + esc(o.id) + '">' + art(o) + "<span>" + esc(o.short || o.name) + "</span><small>" + kr(o.price, o.priceMax) + '</small><span class="chip" hidden></span></a>';
 }).join("");
 
+/* shown only when there is a score slider and at least one option has no score */
+const SCORE = DATA.sliders.find(function (s) { return s.kind === "score"; });
+const KEEP = !!SCORE && OPTS.some(function (o) { return o.v[SCORE.id] == null; });
 $("sliders").innerHTML = DATA.sliders.map(function (s) {
   const min = s.kind === "cat" || s.kind === "level" ? 0 : s.min;
   const max = s.kind === "cat" ? 2 : s.kind === "level" ? s.levels.length - 1 : s.max;
   const ends = s.kind === "cat" ? [s.stops[0], s.stops[2]] : s.kind === "level" ? [s.levels[0].label, s.levels[s.levels.length - 1].label] : s.ends;
   return '<div class="slider"><div class="slider-top"><label for="f-' + s.id + '">' + esc(s.label) + '</label><output id="o-' + s.id + '" for="f-' + s.id + '"></output></div>' +
     '<input type="range" id="f-' + s.id + '" min="' + min + '" max="' + max + '" step="' + (s.step || 1) + '">' +
-    '<div class="ends"><span>' + esc(ends[0]) + "</span><span>" + esc(ends[1]) + "</span></div></div>";
-}).join("");
+    '<div class="ends"><span>' + money(esc(ends[0])) + "</span><span>" + money(esc(ends[1])) + "</span></div></div>";
+}).join("") + (KEEP ? '<label class="toggle"><input type="checkbox" id="f-keep" checked>Keep options with no score yet</label>' : "");
 
 $("opts").innerHTML = OPTS.map(function (o) {
   const thumbs = o.photos && o.photos.length > 1 ? o.photos.map(function (p, i) {
@@ -362,7 +411,7 @@ $("opts").innerHTML = OPTS.map(function (o) {
     '<div class="info"><div class="title-row"><h3>' + esc(o.name) + '</h3><div class="badges"><span class="chip" hidden></span>' +
     (o.badges || []).map(function (b) { return '<span class="badge' + (b.warn ? " warn" : "") + '">' + esc(b.t) + "</span>"; }).join("") +
     '<button type="button" class="more" aria-expanded="false">Show details</button></div></div>' +
-    '<div class="price"><strong>' + kr(o.price) + '</strong><span class="where">' + md(o.where) + "</span></div>" +
+    '<div class="price"><strong>' + kr(o.price, o.priceMax) + '</strong><span class="where">' + md(o.where) + "</span></div>" +
     '<div class="specs">' + (o.specs || []).map(function (s) { return "<span>" + md(s) + "</span>"; }).join("") + "</div>" +
     '<div class="cols"><div><h4>Why it suits ' + esc(DATA.person) + "</h4>" + list(o.why) + "</div><div><h4>Good to know</h4>" + list(o.good) + "</div></div>" +
     '<p class="verdict-line">' + md(o.verdict) + "</p>" +
@@ -380,7 +429,7 @@ if (DATA.h2h) {
 }
 
 $("picks").innerHTML = (DATA.picks || []).map(function (p) {
-  return '<div class="pick' + (p.skip ? " skip" : "") + '"><span class="kicker">' + esc(p.kicker) + "</span><h3>" + esc(p.name) + "</h3><p>" + md(p.text) + "</p></div>";
+  return '<div class="pick' + (p.skip ? " skip" : "") + '"><span class="kicker">' + esc(p.kicker) + "</span><h3>" + money(esc(p.name)) + "</h3><p>" + md(p.text) + "</p></div>";
 }).join("");
 
 $("metrics").style.minWidth = Math.max(560, 160 + OPTS.length * 130) + "px";
@@ -399,7 +448,7 @@ if (DATA.mentions && DATA.mentions.items.length) {
   $("mentions").hidden = false;
   $("hm-intro").innerHTML = md(DATA.mentions.intro);
   $("hm").innerHTML = DATA.mentions.items.map(function (m) {
-    return '<li><div class="row"><b>' + esc(m.name) + '</b><span class="kr">' + esc(m.price) + '</span></div><span class="why">' + md(m.why) + "</span></li>";
+    return '<li><div class="row"><b>' + esc(m.name) + '</b><span class="kr">' + money(esc(m.price)) + '</span></div><span class="why">' + md(m.why) + "</span></li>";
   }).join("");
 }
 $("footer").innerHTML = (DATA.footer || []).map(function (p) { return "<p>" + md(p) + "</p>"; }).join("");
@@ -427,12 +476,12 @@ SL.forEach(function (s) {
   DEFAULTS[s.id] = s.kind === "cat" ? 1 : s.kind === "level" ? 0 : s.kind === "max" ? s.max : s.min;
   inputs[s.id].value = DEFAULTS[s.id];
 });
-function read() { const f = {}; SL.forEach(function (s) { f[s.id] = +inputs[s.id].value; }); return f; }
-function isDefault(f) { return SL.every(function (s) { return f[s.id] === DEFAULTS[s.id]; }); }
+function read() { const f = {}; SL.forEach(function (s) { f[s.id] = +inputs[s.id].value; }); if (KEEP) f._keep = $("f-keep").checked ? 1 : 0; return f; }
+function isDefault(f) { return SL.every(function (s) { return f[s.id] === DEFAULTS[s.id]; }) && (!KEEP || f._keep === 1); }
 function fmt(s, v) {
   if (s.kind === "cat") return s.stops[v];
   if (s.kind === "level") return s.levels[v].label;
-  if (s.kind === "max") return v + (s.unit || "");
+  if (s.kind === "max") return v.toLocaleString("en-GB") + (s.unit || "");
   if (v === DEFAULTS[s.id]) return "Any";
   return s.names ? s.names[v] : v + (s.unit || "") + "+";
 }
@@ -447,8 +496,8 @@ function judge(o, f) {
         if (g === 0) hard.push(L.miss); else if (g === 1) soft.push(L.partial);
       }
     }
-    else if (s.kind === "max") { if (val > x) hard.push(s.miss); }
-    else if (s.kind === "score") { if (x !== DEFAULTS[s.id]) { if (val == null) hard.push(s.none); else if (val < x) hard.push(s.miss); } }
+    else if (s.kind === "max") { if (val > x) hard.push(s.miss); else if (s.id === "price" && o.priceMax > x) soft.push(s.maybe || "Could go over budget"); }
+    else if (s.kind === "score") { if (val == null) { if (KEEP && !f._keep) hard.push(s.none); else if (x !== DEFAULTS[s.id]) soft.push(s.none); } else if (x !== DEFAULTS[s.id] && val < x) hard.push(s.miss); }
     else if (val < x) {
       const d = x - val;
       if (s.soft && d <= s.soft) soft.push(s.softMsg.replace("{d}", d + (s.unit || "")));
@@ -459,7 +508,7 @@ function judge(o, f) {
 }
 function apply() {
   const f = read(), active = !isDefault(f);
-  SL.forEach(function (s) { $("o-" + s.id).textContent = fmt(s, f[s.id]); });
+  SL.forEach(function (s) { $("o-" + s.id).innerHTML = money(esc(fmt(s, f[s.id]))); });
   let full = 0;
   OPTS.forEach(function (o) {
     const r = judge(o, f), level = r.hard.length ? "hard" : r.soft.length ? "soft" : "";
@@ -483,14 +532,15 @@ function apply() {
 
 /* sticky filters: plain hash #f-v1-v2-... in slider order, plus localStorage */
 const STORE = DATA.topic + "-shortlist-filters", THEME = DATA.topic + "-shortlist-theme";
-function encode(f) { return "f-" + SL.map(function (s) { return f[s.id]; }).join("-"); }
+function encode(f) { return "f-" + SL.map(function (s) { return f[s.id]; }).concat(KEEP ? [f._keep] : []).join("-"); }
 function decode(str) {
   const m = /^f-(\d+(?:-\d+)*)$/.exec(str || ""); if (!m) return null;
-  const v = m[1].split("-").map(Number); if (v.length !== SL.length) return null;
+  const v = m[1].split("-").map(Number); if (v.length !== SL.length + (KEEP ? 1 : 0)) return null;
   const f = {}; SL.forEach(function (s, i) { const el = inputs[s.id]; f[s.id] = Math.min(+el.max, Math.max(+el.min, v[i])); });
+  if (KEEP) f._keep = v[SL.length] ? 1 : 0;
   return f;
 }
-function load(f) { SL.forEach(function (s) { inputs[s.id].value = f[s.id]; }); }
+function load(f) { SL.forEach(function (s) { inputs[s.id].value = f[s.id]; }); if (KEEP) $("f-keep").checked = f._keep !== 0; }
 function persist() {
   const f = read(), base = location.href.split("#")[0];
   try { history.replaceState(null, "", isDefault(f) ? base : "#" + encode(f)); } catch (e) {}
@@ -499,6 +549,7 @@ function persist() {
 function update() { apply(); persist(); }
 function reset() { load(DEFAULTS); update(); }
 SL.forEach(function (s) { inputs[s.id].addEventListener("input", update); inputs[s.id].addEventListener("change", update); });
+if (KEEP) $("f-keep").addEventListener("change", update);
 $("reset").addEventListener("click", reset);
 document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !isDefault(read())) reset(); });
 window.addEventListener("hashchange", function () { const f = decode(location.hash.slice(1)); if (f) { load(f); apply(); persist(); } });
@@ -507,6 +558,21 @@ if (!start) { try { start = decode(localStorage.getItem(STORE)); } catch (e) {} 
 if (start) load(start);
 apply();
 if (start) persist();
+
+/* currency switch, remembered in this browser */
+if (MON) {
+  const MONEY = DATA.topic + "-shortlist-currency";
+  const setCurrency = function (c) {
+    CUR = c; repaint();
+    document.querySelectorAll("[data-cur]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.cur === c ? "true" : "false"); });
+    try { if (c === BASE) localStorage.removeItem(MONEY); else localStorage.setItem(MONEY, c); } catch (e) {}
+  };
+  $("cur").innerHTML = CODES.map(function (c) { return '<button type="button" data-cur="' + esc(c) + '" aria-label="' + esc(c) + '" aria-pressed="' + (c === BASE) + '">' + esc(SYM[c] || c) + "</button>"; }).join("");
+  $("cur").hidden = CODES.length < 2;
+  $("cur").addEventListener("click", function (e) { const b = e.target.closest("button"); if (b) setCurrency(b.dataset.cur); });
+  let savedCur = null; try { savedCur = localStorage.getItem(MONEY); } catch (e) {}
+  if (CODES.indexOf(savedCur) > -1) setCurrency(savedCur);
+}
 
 /* theme: Auto follows the viewer or system; Light/Dark override and are remembered */
 const root = document.documentElement, viewerTheme = root.getAttribute("data-theme");

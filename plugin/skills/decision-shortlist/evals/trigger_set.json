@@ -5,6 +5,7 @@
   { "query": "shortlist these standing desks and build a comparison I can filter by price and size", "should_trigger": true },
   { "query": "I'm torn between these strollers, research reviews and show me side by side with pros and cons", "should_trigger": true },
   { "query": "rebuild that comparison page with sliders, this time for running shoes", "should_trigger": true },
+  { "query": "I found these two rental car offers for my trip, which is the better overall deal?", "should_trigger": true },
   { "query": "make a few design variants for my portfolio site so I can compare them", "should_trigger": false },
   { "query": "log the decision that we picked Postgres over MongoDB", "should_trigger": false },
   { "query": "what is the best backpack under 1000 kr? just give me one", "should_trigger": false },
