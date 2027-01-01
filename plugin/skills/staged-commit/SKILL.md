@@ -23,7 +23,7 @@ Do **not** invoke to push, open a PR, or amend already-published commits unless 
 4. **Never use `--no-verify`** or otherwise bypass hooks.
 5. **Scan before staging.** Inspect the diff for secrets (tokens, keys, passwords, `.env` values) and personal info before adding anything. If found, stop and warn the user; do not stage the offending hunk.
 6. **Never `git add -A` blindly.** Stage the explicit paths for each logical group so unrelated or in-progress files aren't swept in.
-7. **Respect a pre-existing index.** `git add <file>` then `git commit` commits the **entire** staging area — including anything the user had already staged before you started. If the tree has pre-existing staged files, commit with an explicit pathspec (`git commit -m "..." -- <path>`) so only your intended files land. Never silently fold the user's staged work into your commit.
+7. **Respect a pre-existing index.** `git add <file>` then `git commit` commits the **entire** staging area — including anything the user had already staged before you started. If the tree has pre-existing staged files, commit with an explicit pathspec (`git commit -m "..." -- <path>`) so only your intended files land. Never silently fold the user's staged work into your commit. A pathspec commit takes the **whole file** from the working tree and ignores hunk-level staging. If a file in a chunk is only partly staged (`git diff --staged` and `git diff` both show changes for it), stop and ask the user what to do with it; do not commit it with a pathspec, which would include the lines they left out.
 
 ## Procedure
 
