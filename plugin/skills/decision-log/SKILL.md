@@ -1,6 +1,6 @@
 ---
 name: decision-log
-description: Append a single decision entry to a project-level decision log (`DECISIONS.md` at the repo root by default). Each entry records what was chosen, the rejected alternative, the reason, and the consequences. Use when the user says "log this decision", "add to decision log", "record this", "ADR for X", "remember that we decided Y over Z", or any phrasing that asks to persist a decision beyond the current session. Not for a session handoff doc (use session-carry-forward), which keeps decisions only for the next session, and not for choosing between several options (use decision-shortlist).
+description: Append a single decision entry to a project-level decision log (`DECISIONS.md` at the repo root by default). Each entry records what was chosen, the rejected alternative, the reason, and the consequences. Use when the user says "log this decision", "add to decision log", "record this", "ADR for X", "remember that we decided Y over Z", or any phrasing that asks to persist a decision beyond the current session. Not for a session handoff doc (use session-carry-forward), which keeps decisions only for the next session, and not for choosing between several options.
 ---
 
 # decision-log
