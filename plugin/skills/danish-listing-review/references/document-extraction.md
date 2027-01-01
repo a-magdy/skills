@@ -154,8 +154,9 @@ python3 scripts/extract_property_pdfs.py /path/to/pdfs --outdir ./extracted
 ```
 
 It accepts a single PDF or a directory, auto-detects document type from the content, and
-writes per-document text plus a `defects.json` with each defect's number, section, severity,
-description and risk text. Dependencies (`pypdf`, `pypdfium2`, `pillow`) install into a
+writes one subfolder per PDF (`<outdir>/<pdf-name>/`) holding its text plus, by type, a
+`defects.json` with each defect's number, section, severity, description and risk text, an
+`energy-label.png`, or the field JSON; `summary.json` in `<outdir>` lists each PDF's folder in `dir`. Dependencies (`pypdf`, `pypdfium2`, `pillow`) install into a
 throwaway venv if they are not already present — it prints the command if it cannot.
 
 If the script fails on an unusual vendor layout, fall back to rendering the

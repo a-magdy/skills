@@ -9,11 +9,13 @@ colours in page draw order and zips them against the numbered defect rows.
 Usage:
     python3 extract_property_pdfs.py <pdf-or-directory> [--outdir DIR] [--quiet]
 
-Outputs into --outdir (default ./extracted):
-    <name>.txt          page-delimited text
-    defects.json        decoded defects with severity, for the Tilstandsrapport
-    energy-label.png    rendered crop of the energy label, for the Energimærke
-    summary.json        detected document types and headline fields
+Outputs into --outdir (default ./extracted), one subfolder per PDF so several reports of
+the same type never overwrite each other:
+    <pdf-name>/<pdf-name>.txt   page-delimited text
+    <pdf-name>/defects.json     decoded defects with severity (Tilstandsrapport)
+    <pdf-name>/energy-label.png rendered crop of the energy label (Energimærke)
+    <pdf-name>/elinstallation.json, salgsopstilling.json   per-type fields
+    summary.json                detected document types, headline fields and each PDF's folder
 """
 
 from __future__ import annotations
@@ -436,14 +438,27 @@ def extract_salgsopstilling(text: str, outdir: Path, quiet: bool) -> dict:
     return payload
 
 
-def process(path: Path, outdir: Path, quiet: bool) -> dict:
+def process(path: Path, outdir: Path, quiet: bool, used: set[str] | None = None) -> dict:
+    stem = re.sub(r"[^\w.-]+", "_", path.stem)[:60]
+    used = used if used is not None else set()
+    folder, n = stem, 2
+    while folder in used:  # two PDFs that sanitise to the same name
+        folder, n = f"{stem}-{n}", n + 1
+    used.add(folder)
+    docdir = outdir / folder
+    docdir.mkdir(parents=True, exist_ok=True)
+    result = _process(path, docdir, stem, quiet)
+    result["dir"] = folder
+    return result
+
+
+def _process(path: Path, outdir: Path, stem: str, quiet: bool) -> dict:
     texts = page_texts(path)
     joined = "\n".join(texts)
     kind = detect_type(joined)
     if not quiet:
         print(f"\n{path.name}  [{kind}, {len(texts)} pages]")
 
-    stem = re.sub(r"[^\w.-]+", "_", path.stem)[:60]
     (outdir / f"{stem}.txt").write_text(
         "\n".join(f"--- page {i+1}\n{t}" for i, t in enumerate(texts)),
         encoding="utf-8",
@@ -486,7 +501,8 @@ def main() -> int:
     outdir = Path(args.outdir).expanduser()
     outdir.mkdir(parents=True, exist_ok=True)
 
-    results = [process(p, outdir, args.quiet) for p in pdfs]
+    used: set[str] = set()
+    results = [process(p, outdir, args.quiet, used) for p in pdfs]
     (outdir / "summary.json").write_text(
         json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8"
     )
