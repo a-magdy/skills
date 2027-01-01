@@ -9,11 +9,10 @@ Quick reference for which prompts load which skill. The source of truth is each 
 
 | Skill | Turn on | Turn off / notes |
 |---|---|---|
-| `i-have-adhd` | `/i-have-adhd` | Stays on for the whole session. Off: "stop adhd mode" or "normal mode". |
 | `grill-me` | `/grill-me` | Relentless interview to sharpen a plan or design. |
 | `show-me` | `/show-me` | Explains the current topic with diagrams, code-shape sketches, small HTML artifacts. |
 
-In Copilot CLI, type the slash command yourself; asking the model to "use the i-have-adhd skill" fails for these skills (github/copilot-cli#4438).
+In Copilot CLI, type the slash command yourself; asking the model to "use the grill-me skill" fails for these skills (github/copilot-cli#4438).
 
 ## Own skills (via the `personal-skills` plugin)
 
