@@ -60,7 +60,7 @@ Add `disable-model-invocation: true` for skills that should only run on `/name`.
 
 1. Create or edit `plugin/skills/<name>/SKILL.md`. Keep it free of personal info (see **Privacy**). There is nothing to register: both CLIs discover every folder under `plugin/skills/`. Do **not** add own skills to `apm.yml`.
 2. Run `./scripts/sync-docs.sh`. It regenerates the own-skill tables in `README.md` and `docs/TRIGGERS.md`. Never edit between the `<!-- BEGIN own-skills -->` / `<!-- END own-skills -->` markers by hand.
-3. If the change is user-visible, bump the version: `./scripts/sync-version.sh <version>`.
+3. Do not bump the version in every PR. Bump once per batch of user-visible changes, in its own small PR (`./scripts/sync-version.sh <version>`).
 4. Run `./scripts/validate-skills.sh` and `bats tests/*.bats`.
 5. If the skill overlaps another, add the pair to "Known overlaps" in `docs/TRIGGERS.md` (hand-written).
 6. Test it by using one of its trigger phrases in both CLIs.
@@ -136,6 +136,7 @@ Manual-only skills should never trigger from natural language, so their trigger 
 One repo serves both CLIs; these must move together or the two targets drift:
 
 - **Version** lives only in `VERSION`. `./scripts/sync-version.sh <version>` stamps it into `apm.yml`, both `marketplace.json` files and both plugin manifests. CI runs `--check`.
+- **Releases**: the maintainer tags `v<VERSION>` on the merge commit of the version-bump PR with a signed tag (`git tag -s`), then pushes it. Agents and workflows prepare the bump PR but never create or push tags.
 - **Plugin manifests** come in pairs — `plugin/plugin.json` (Copilot) and `plugin/.claude-plugin/plugin.json` (Claude). Edit both. Same for the two `marketplace.json` files.
 - **Hooks** come in pairs — `plugin/hooks/hooks.json` (Claude) and `plugin/com.github.copilot/hooks/hooks.json` (Copilot), both invoking the shared scripts under `plugin/hooks/`. They must be byte-identical; CI checks.
 - **Skill bodies** must not name tools that exist in only one CLI. Describe the capability ("the task list tool, if this CLI has one").

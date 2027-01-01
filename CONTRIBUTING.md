@@ -18,6 +18,6 @@ A new skill should fill a gap that synthesizes across several sources, follows a
 
 - No personal information: home paths, usernames, emails, hostnames, credentials, or real employer, client or project names. Examples must be fictional.
 - No `Co-Authored-By` trailers and no AI or tool references in commit messages.
-- Versions live only in `VERSION`; bump it with `./scripts/sync-version.sh <version>` when a change is user-visible.
+- Versions live only in `VERSION`; the maintainer bumps it with `./scripts/sync-version.sh <version>` once per batch of user-visible changes, so leave it alone in an ordinary PR. Releases are signed tags made by the maintainer.
 
 Security problems: see [SECURITY.md](./SECURITY.md).
