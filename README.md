@@ -101,7 +101,6 @@ Declared in [`apm.yml`](./apm.yml) and managed by [APM](https://github.com/micro
 | `skill-creator` | anthropics/skills | auto |
 | `xlsx` | anthropics/skills | auto |
 | `improve-claude-md` | humanlayer/skills | auto |
-| `i-have-adhd` | ayghri/i-have-adhd | `/i-have-adhd` (stays on until "stop adhd mode") |
 | `grill-me` | mattpocock/skills | `/grill-me` |
 | `show-me` | humanlayer/skills | `/show-me` |
 
@@ -115,7 +114,7 @@ To move to the latest upstream versions, run `apm update` and read the diff of `
 | `--dry-run` | preview the plan without making changes (no `apm install` is run) |
 | `--check` | read-only audit of both skill directories; exits 1 on problems |
 | `--with-plugins` | afterwards, also run `install-plugins.sh` |
-| _positional args_ | install only those skills (e.g. `./install.sh i-have-adhd grill-me`) |
+| _positional args_ | install only those skills (e.g. `./install.sh show-me grill-me`) |
 | `-h`, `--help` | full help text |
 
 An existing symlink at the target is replaced; a real directory is moved to `<name>.backup.<YYYYMMDD-HHMMSS>` first.
@@ -174,7 +173,7 @@ If APM skill sources are absent, or a skill declared in `apm.yml` has not been f
 Known quirks:
 
 - **Only `description` decides auto-triggering.** Trigger phrases that live only in the `SKILL.md` body are never seen when the agent picks a skill.
-- **Copilot CLI and `/name` skills:** typing `/i-have-adhd` at the start of the prompt works; asking the model to "use the i-have-adhd skill" does not ([github/copilot-cli#4438](https://github.com/github/copilot-cli/issues/4438)).
+- **Copilot CLI and `/name` skills:** typing `/grill-me` at the start of the prompt works; asking the model to "use the grill-me skill" does not ([github/copilot-cli#4438](https://github.com/github/copilot-cli/issues/4438)).
 - **New skill not showing mid-session:** `/skills reload` in Copilot CLI; restart Claude Code.
 - **Links owned by other repositories:** `--check` reports broken links it did not create, but reinstalling from this repo does not repair them. Restore or remove those by hand.
 

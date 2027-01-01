@@ -376,24 +376,6 @@ dependencies:
     .agents/skills/xlsx/scripts/office/validators/redlining.py: sha256:ed50d0885eee4b9c387f546b059bcaed64086815880a5167336244f93e305123
     .agents/skills/xlsx/scripts/recalc.py: sha256:66f6e726d5a53cfabea0b6471d6669deb95e54e96cb7913b687e4388da1bb3d9
   content_hash: sha256:77ac2688d9064586b9695646d1269a6cd84e4efb9286048ac50ddd93ebf95df1
-- repo_url: ayghri/i-have-adhd
-  name: i-have-adhd
-  host: github.com
-  resolved_commit: b15d0be58f55b33972ba3e39709e0e5208ef30cb
-  version: unknown
-  virtual_path: skills/i-have-adhd
-  is_virtual: true
-  package_type: claude_skill
-  deployed_files:
-  - .agents/skills/i-have-adhd
-  - .agents/skills/i-have-adhd/SKILL.md
-  - .agents/skills/i-have-adhd/agents/gemini.toml
-  - .agents/skills/i-have-adhd/agents/openai.yaml
-  deployed_file_hashes:
-    .agents/skills/i-have-adhd/SKILL.md: sha256:3170b16ace00aecb0dd7feb54c0b5aa642e7502acda06ecd24fd89a11c7127e9
-    .agents/skills/i-have-adhd/agents/gemini.toml: sha256:5108a6123beb9df24846e0dd3f902c652d18522dfbc56e5762032ea383041c62
-    .agents/skills/i-have-adhd/agents/openai.yaml: sha256:2c51291283dcefdca43ca6b0c08172f225c7c26a9783ec444d6bdfa51ca96f8f
-  content_hash: sha256:27e3b1d7339b6898419c6df77e1339bbd8362e5926e86bb991417c60af390b81
 - repo_url: humanlayer/skills
   name: improve-claude-md
   host: github.com

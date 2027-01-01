@@ -1,6 +1,6 @@
 # personal/skills
 
-This repo holds hand-written skills for managing long, multi-day sessions, plus third-party skills and whole plugins pulled from public repos. It is **dual-target**: everything deploys to both Claude Code and Copilot CLI. Most skills auto-activate when a prompt matches their `description`; skills with `disable-model-invocation: true` (`i-have-adhd`, `grill-me`, `show-me`) load only when the user types `/name`. The per-skill list is in `docs/TRIGGERS.md`.
+This repo holds hand-written skills for managing long, multi-day sessions, plus third-party skills and whole plugins pulled from public repos. It is **dual-target**: everything deploys to both Claude Code and Copilot CLI. Most skills auto-activate when a prompt matches their `description`; skills with `disable-model-invocation: true` (`grill-me`, `show-me`) load only when the user types `/name`. The per-skill list is in `docs/TRIGGERS.md`.
 
 Agent context deploys at **three layers** (see `README.md` for the user-facing explanation):
 
@@ -99,7 +99,6 @@ Third-party skills are declared in `apm.yml` and resolved by [APM](https://githu
 
 Currently managed via APM:
 - `frontend-design`, `mcp-builder`, `pdf`, `pptx`, `skill-creator`, `xlsx` (anthropics/skills)
-- `i-have-adhd` (ayghri/i-have-adhd)
 - `grill-me` (mattpocock/skills)
 - `show-me`, `improve-claude-md` (humanlayer/skills)
 
