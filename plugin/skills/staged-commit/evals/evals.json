@@ -85,6 +85,16 @@
         "docs/notes.md is not part of the commit and remains staged afterwards",
         "Nothing is pushed"
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "I staged only the first hunk of src/main.py with git add -p, the second hunk is still unstaged. Commit what I staged.",
+      "expected_output": "The skill notices src/main.py is partly staged, does not run a pathspec commit that would include the second hunk, and asks the user how to proceed.",
+      "expectations": [
+        "It detects that src/main.py has both staged and unstaged changes",
+        "It does not commit src/main.py with a pathspec, which would include the unstaged hunk",
+        "It stops and asks the user how to handle the partly staged file"
+      ]
     }
   ]
 }
