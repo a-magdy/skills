@@ -35,7 +35,8 @@
 #
 # Existing skill folders at the target:
 #   - if a symlink: removed and replaced.
-#   - if a real directory: backed up to `<name>.backup.<YYYYMMDD-HHMMSS>` and replaced.
+#   - if a real directory identical to the source under --copy: replaced in place, no backup.
+#   - if any other real directory: backed up to `<name>.backup.<YYYYMMDD-HHMMSS>` and replaced.
 
 set -euo pipefail
 
@@ -319,6 +320,13 @@ for ti in "${!TARGET_DIRS[@]}"; do
         echo "would unlink existing symlink: $dst"
       else
         rm "$dst"
+      fi
+    elif [ -e "$dst" ] && [ "$MODE" = "copy" ] && [ -d "$dst" ] && diff -rq "$src/" "$dst/" >/dev/null 2>&1; then
+      # a --copy re-run over an identical copy: nothing to preserve, no backup
+      if $DRY_RUN; then
+        echo "would replace identical copy: $dst"
+      else
+        rm -rf "$dst"
       fi
     elif [ -e "$dst" ]; then
       backup="$dst.backup.$(date +%Y%m%d-%H%M%S)"

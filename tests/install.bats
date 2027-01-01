@@ -89,7 +89,19 @@ setup() {
   mkdir -p "$TARGET/example"; printf 'one\n' > "$TARGET/example/f"
   PATH="$BATS_TEST_TMPDIR/bin:$PATH" run bash "$FIXTURE/install.sh" --copy --target "$TARGET" example
   [ "$status" -eq 0 ]
+  printf 'edited\n' > "$TARGET/example/local-edit"
   PATH="$BATS_TEST_TMPDIR/bin:$PATH" run bash "$FIXTURE/install.sh" --copy --target "$TARGET" example
   [ "$status" -eq 0 ]
   [ "$(ls -d "$TARGET"/example.backup.* | wc -l | tr -d ' ')" = "2" ]
+}
+
+@test "--copy re-run over an identical copy replaces it without a backup" {
+  run bash "$FIXTURE/install.sh" --copy --target "$TARGET" example
+  [ "$status" -eq 0 ]
+  run bash "$FIXTURE/install.sh" --copy --target "$TARGET" example
+  [ "$status" -eq 0 ]
+  [[ "$output" != *"backed up existing"* ]]
+  run ls -d "$TARGET"/example.backup.*
+  [ "$status" -ne 0 ]
+  [ -f "$TARGET/example/SKILL.md" ]
 }
