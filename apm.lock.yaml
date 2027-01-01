@@ -1,11 +1,11 @@
 lockfile_version: '1'
-generated_at: '2026-11-13T02:49:22.519235+00:00'
+generated_at: '2027-01-01T13:48:28.981824+00:00'
 apm_version: 0.35.0
 dependencies:
 - repo_url: anthropics/skills
   name: frontend-design
   host: github.com
-  resolved_commit: 34040c9c568585f6929bedeaad110ad08f079624
+  resolved_commit: 719bc4d770751e89b8937629f83a2f87bcdef070
   version: unknown
   virtual_path: skills/frontend-design
   is_virtual: true
@@ -21,7 +21,7 @@ dependencies:
 - repo_url: anthropics/skills
   name: mcp-builder
   host: github.com
-  resolved_commit: 34040c9c568585f6929bedeaad110ad08f079624
+  resolved_commit: 719bc4d770751e89b8937629f83a2f87bcdef070
   version: unknown
   virtual_path: skills/mcp-builder
   is_virtual: true
@@ -33,6 +33,7 @@ dependencies:
   - .agents/skills/mcp-builder/reference/evaluation.md
   - .agents/skills/mcp-builder/reference/mcp_best_practices.md
   - .agents/skills/mcp-builder/reference/node_mcp_server.md
+  - .agents/skills/mcp-builder/reference/node_mcp_server_v2.md
   - .agents/skills/mcp-builder/reference/python_mcp_server.md
   - .agents/skills/mcp-builder/scripts/connections.py
   - .agents/skills/mcp-builder/scripts/evaluation.py
@@ -40,30 +41,31 @@ dependencies:
   - .agents/skills/mcp-builder/scripts/requirements.txt
   deployed_file_hashes:
     .agents/skills/mcp-builder/LICENSE.txt: sha256:bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362
-    .agents/skills/mcp-builder/SKILL.md: sha256:0f4592dcb53cf2b5d6b7febee6b4152018b565551a1c29e3c612f57b218ab295
+    .agents/skills/mcp-builder/SKILL.md: sha256:b483b56d6673134497e45489c317f26ae0f1429c194db0297e43073e17e6748c
     .agents/skills/mcp-builder/reference/evaluation.md: sha256:8c99479f8a2d22a636c38e274537aac3610879e26f34e0709825077c4576f427
     .agents/skills/mcp-builder/reference/mcp_best_practices.md: sha256:80fb4369a349447cf18ecdd7494fe7938b6065377e9f08c077cec411093a3007
-    .agents/skills/mcp-builder/reference/node_mcp_server.md: sha256:c3ba35a4f599dd53be9c6555ae72c19a7bf412cd5426576c2c08d42755482c66
+    .agents/skills/mcp-builder/reference/node_mcp_server.md: sha256:ee3c95d812e450f6168b734390d0c9ef6f8ebeef041d73a122c972dfbd4d476a
+    .agents/skills/mcp-builder/reference/node_mcp_server_v2.md: sha256:49b2fe48f33910b743ae3a56353fffa5d5f252f531053f24f2da4e5914c0d3aa
     .agents/skills/mcp-builder/reference/python_mcp_server.md: sha256:2da52f77e675191014ca2e146a4b95aa04d0ca7dd7e2b100322df15ade685e80
     .agents/skills/mcp-builder/scripts/connections.py: sha256:9403668a2041568772082a8b334122c1f88daf0541fb393af4522d0094a47a6e
     .agents/skills/mcp-builder/scripts/evaluation.py: sha256:49ed1d17cdce5da101b210197740713f49b935c29d4f339542a14b132658e6f7
     .agents/skills/mcp-builder/scripts/example_evaluation.xml: sha256:9272b348ddcc4b06ba562367ccd0770e018158c0068ac5116d5e34aaeff8777a
     .agents/skills/mcp-builder/scripts/requirements.txt: sha256:d5d7558b2368ecea9dfeed7d1fbc71ee9e0750bebd1282faa527d528a344c3c7
-  content_hash: sha256:09dbc5304106f99933581f90b5181657a3f1981c7adddf1880fb8eaf2e357378
+  content_hash: sha256:49a831f7e8273d623be25d8fffdd1401e096961319feda8800808c0d78acbfd1
 - repo_url: anthropics/skills
   name: pdf
   host: github.com
-  resolved_commit: 34040c9c568585f6929bedeaad110ad08f079624
+  resolved_commit: 719bc4d770751e89b8937629f83a2f87bcdef070
   version: unknown
   virtual_path: skills/pdf
   is_virtual: true
   package_type: claude_skill
   deployed_files:
   - .agents/skills/pdf
+  - .agents/skills/pdf/FORMS.md
   - .agents/skills/pdf/LICENSE.txt
+  - .agents/skills/pdf/REFERENCE.md
   - .agents/skills/pdf/SKILL.md
-  - .agents/skills/pdf/forms.md
-  - .agents/skills/pdf/reference.md
   - .agents/skills/pdf/scripts/check_bounding_boxes.py
   - .agents/skills/pdf/scripts/check_fillable_fields.py
   - .agents/skills/pdf/scripts/convert_pdf_to_images.py
@@ -73,10 +75,10 @@ dependencies:
   - .agents/skills/pdf/scripts/fill_fillable_fields.py
   - .agents/skills/pdf/scripts/fill_pdf_form_with_annotations.py
   deployed_file_hashes:
-    .agents/skills/pdf/LICENSE.txt: sha256:79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa
-    .agents/skills/pdf/SKILL.md: sha256:9f78b8359fbd4943ad260a7a1e436e5a96503406d6c34e99f69223d647d85b9c
-    .agents/skills/pdf/forms.md: sha256:9530b3f57034792e0242a3abfe8b3c296466329551916f2ff6c5a70db78f7e44
-    .agents/skills/pdf/reference.md: sha256:03a5f964f8abecbbe156f363356e927e864d7ee964f1012c84ee1bfc8acbeb95
+    .agents/skills/pdf/FORMS.md: sha256:d5df5757e23634cd8a1a37e092af6c3b3b63afb3fd3ce86337fce9017cc3ee9f
+    .agents/skills/pdf/LICENSE.txt: sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd
+    .agents/skills/pdf/REFERENCE.md: sha256:07af9a8f59e77e88fe9b238a403348244f38a4771c54911c412716d8f88f0ea9
+    .agents/skills/pdf/SKILL.md: sha256:d1c7caf5f35eb7d37877dd7fc33a095037be2b34fb5d2f7f4d43bde3165bb4ee
     .agents/skills/pdf/scripts/check_bounding_boxes.py: sha256:0ced522402dd7b3c82a0be9518cf4e485fa9cc0467d7beab6ddb04cb36fcc3e1
     .agents/skills/pdf/scripts/check_fillable_fields.py: sha256:1fe10b9980a5493c9bbec8c20630c603eaa475b45403751c08f26738736647b8
     .agents/skills/pdf/scripts/convert_pdf_to_images.py: sha256:7f58e292a67e18a8ff000d30bad2469389546731f7e8a698cc1d0aed001ea15d
@@ -85,11 +87,11 @@ dependencies:
     .agents/skills/pdf/scripts/extract_form_structure.py: sha256:6814e3fe8f78c2b16d766c132b5a727ff7a31b71d76a7d46bd6e40fe50bc97c5
     .agents/skills/pdf/scripts/fill_fillable_fields.py: sha256:d140872c2e92e41b1e05370ae8d270c5b7f5ebdf55d9905f03bc974a9c708ff5
     .agents/skills/pdf/scripts/fill_pdf_form_with_annotations.py: sha256:8a56e063a49ed53c0b0e1d312ecf8023af76816ed139486ec3b539873de202fd
-  content_hash: sha256:69e2ac9eb2bbe2881df26acc53b46b39a15cfda206f5357e5f9c83feb0fadcc7
+  content_hash: sha256:497a959da9488ad7e05ca032c4c36db183cde6548c9c0014d87137827d30f2e5
 - repo_url: anthropics/skills
   name: pptx
   host: github.com
-  resolved_commit: 34040c9c568585f6929bedeaad110ad08f079624
+  resolved_commit: 719bc4d770751e89b8937629f83a2f87bcdef070
   version: unknown
   virtual_path: skills/pptx
   is_virtual: true
@@ -100,6 +102,7 @@ dependencies:
   - .agents/skills/pptx/SKILL.md
   - .agents/skills/pptx/scripts/__init__.py
   - .agents/skills/pptx/scripts/add_slide.py
+  - .agents/skills/pptx/scripts/apply_theme.js
   - .agents/skills/pptx/scripts/clean.py
   - .agents/skills/pptx/scripts/office/helpers/__init__.py
   - .agents/skills/pptx/scripts/office/helpers/pptx_chart.py
@@ -151,16 +154,18 @@ dependencies:
   - .agents/skills/pptx/scripts/office/validators/docx.py
   - .agents/skills/pptx/scripts/office/validators/pptx.py
   - .agents/skills/pptx/scripts/office/validators/redlining.py
+  - .agents/skills/pptx/scripts/slide_text.py
   - .agents/skills/pptx/scripts/thumbnail.py
   deployed_file_hashes:
-    .agents/skills/pptx/LICENSE.txt: sha256:79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa
-    .agents/skills/pptx/SKILL.md: sha256:a7ff03e2c85b636f55232a6b1555f5dd90216b7a1a359ab289d8364e6acbc6a0
+    .agents/skills/pptx/LICENSE.txt: sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd
+    .agents/skills/pptx/SKILL.md: sha256:598c981d93f2173b251f86a4bc94e9fb4e4f5ddaa314ba2dd4eca24b7a07808e
     .agents/skills/pptx/scripts/__init__.py: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-    .agents/skills/pptx/scripts/add_slide.py: sha256:3922f819ee1f6b8bdc6aa146d1a86de70640f5f919321fe3f01a764482ff69c9
+    .agents/skills/pptx/scripts/add_slide.py: sha256:23a4c66a9f43e651189cbc9f82ba0a8271d19dc8d44cf0c426dda66f7eb6a93a
+    .agents/skills/pptx/scripts/apply_theme.js: sha256:e440b33c43f2e707076cb64b57ca926ce886564b115c19ee23ac487bdb1a6259
     .agents/skills/pptx/scripts/clean.py: sha256:5c808cd4dff7e02661ef3c68b5917f4e25097cc6610c92a3a7df4a6366a5c3c1
-    .agents/skills/pptx/scripts/office/helpers/__init__.py: sha256:678e42456d9e10923c8b9a93691cdd993de3433448a184fa72a0c31f4ae086d5
-    .agents/skills/pptx/scripts/office/helpers/pptx_chart.py: sha256:47ac266f7d39d11ede6bb0d1f3a19d801394fd2964636f1b48beb701f1832964
-    .agents/skills/pptx/scripts/office/helpers/pptx_slide.py: sha256:7b9f69b4a5bd6a2d9eabf9e0e3e796d7a421373145f6a8cd11f60b7ba2d6a5d0
+    .agents/skills/pptx/scripts/office/helpers/__init__.py: sha256:5c456ffc522900399b5f9402f92d66aaf2d9f87655d236c69f60bf07f4fd7c9b
+    .agents/skills/pptx/scripts/office/helpers/pptx_chart.py: sha256:aed734e9a6c743ae712fc228c868bf0f6abcfb6a53549eefb19081b15d240fda
+    .agents/skills/pptx/scripts/office/helpers/pptx_slide.py: sha256:06fe06953bf038826b85ecc142f4dc9299a37fa0c4e4dd9b00b10486df33524d
     .agents/skills/pptx/scripts/office/helpers/pptx_theme.py: sha256:ebb54c56e9c13807f5f98f0cae22d47cdd0162da8525eaa664e3f2c8c8d6bb03
     .agents/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd: sha256:41b93bd8857cc68b1e43be2806a872d736a9bdd6566900062d8fdb57d7bbb354
     .agents/skills/pptx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd: sha256:3fd0586f2637b98bb9886f0e0b67d89e1cc987c2d158cc7deb5f5b9890ced412
@@ -201,19 +206,20 @@ dependencies:
     .agents/skills/pptx/scripts/office/schemas/microsoft/wml-cid-2016.xsd: sha256:127ca209fa73d7cb708449cb355c871867948a96e4a74f7bf5811ef62d17991d
     .agents/skills/pptx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd: sha256:842e7163409c8d74f4d7088a8bc99500d80bc75332681a0980055b08f374a604
     .agents/skills/pptx/scripts/office/schemas/microsoft/wml-symex-2015.xsd: sha256:16f6f8072249f431370723c2cd8974672e0d9c897e00e97dd918079df934871b
-    .agents/skills/pptx/scripts/office/soffice.py: sha256:df2c8d7249c132a4512d744482e4b5ed0ecbe885f0bcfb1295e7e6a7ced0432c
-    .agents/skills/pptx/scripts/office/validate.py: sha256:346a4c89d92fff55e610f11efda48c30228815b29bdb10b987e48f7af70acf1e
+    .agents/skills/pptx/scripts/office/soffice.py: sha256:bcfa227707681ffbecc0f0af5c4e7155407b3baaf5cec5cdd41387c97cdd40c7
+    .agents/skills/pptx/scripts/office/validate.py: sha256:8c10ec61d8e880877515019e1fe8fab9a1f590c9e50ed0631418e960aca1e313
     .agents/skills/pptx/scripts/office/validators/__init__.py: sha256:83e0f035c5abea238d3f2c3968afbd511ed022b527b7c9cb60a9434cc34ff987
-    .agents/skills/pptx/scripts/office/validators/base.py: sha256:f818ea28c793ba42960fa4498265e2632a62c86f7b5d6aff6fa89dacc02d59ea
-    .agents/skills/pptx/scripts/office/validators/docx.py: sha256:93d3444c0ef3f043d21a2285c46d2cda478426b930dc33dcf3b11265935517b5
-    .agents/skills/pptx/scripts/office/validators/pptx.py: sha256:17eadad2b7a8374ccbe4cda45693bcd6a36f9d61a7d60f9c9ceef9464dec8299
-    .agents/skills/pptx/scripts/office/validators/redlining.py: sha256:ed50d0885eee4b9c387f546b059bcaed64086815880a5167336244f93e305123
+    .agents/skills/pptx/scripts/office/validators/base.py: sha256:6129ec6a4fc0a4aa78af1434f9baa73994cc24d3261afda4e680e00f215cbf3b
+    .agents/skills/pptx/scripts/office/validators/docx.py: sha256:7b0f1a23c9cd9ff07187d9d7d359f62317f94a5e389d63fd19766e1688a195a2
+    .agents/skills/pptx/scripts/office/validators/pptx.py: sha256:3a100ec5f00ae183bca67f4aaa8e3e902caee60254e141b8120f32c53d85cee7
+    .agents/skills/pptx/scripts/office/validators/redlining.py: sha256:f9c4455adc32b3890d5203d6c25d868d98d7e970bbad76b686f502950737599a
+    .agents/skills/pptx/scripts/slide_text.py: sha256:0deab09d4ae494411ee893f9c69fffc19fe264a6053990a2f066334c0d88d422
     .agents/skills/pptx/scripts/thumbnail.py: sha256:94ef83a84346aa2d63913de0d42bb2fe902ccdc17bfac6130096ca758381793c
-  content_hash: sha256:cd5f211f026c6e1a6ff75b7c3b5ceb978e76a6e6af3e785d777b9dc427167862
+  content_hash: sha256:a1566e9e5a4e4189796a48311d88648dc2c197b8ab0754f35e578660286c8bf9
 - repo_url: anthropics/skills
   name: skill-creator
   host: github.com
-  resolved_commit: 34040c9c568585f6929bedeaad110ad08f079624
+  resolved_commit: 719bc4d770751e89b8937629f83a2f87bcdef070
   version: unknown
   virtual_path: skills/skill-creator
   is_virtual: true
@@ -261,7 +267,7 @@ dependencies:
 - repo_url: anthropics/skills
   name: xlsx
   host: github.com
-  resolved_commit: 34040c9c568585f6929bedeaad110ad08f079624
+  resolved_commit: 719bc4d770751e89b8937629f83a2f87bcdef070
   version: unknown
   virtual_path: skills/xlsx
   is_virtual: true
@@ -322,11 +328,11 @@ dependencies:
   - .agents/skills/xlsx/scripts/office/validators/redlining.py
   - .agents/skills/xlsx/scripts/recalc.py
   deployed_file_hashes:
-    .agents/skills/xlsx/LICENSE.txt: sha256:79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa
-    .agents/skills/xlsx/SKILL.md: sha256:6712b39718fe815054abca9c3ee72f989613e6f771c8a5c58f30a65a6c905622
-    .agents/skills/xlsx/scripts/office/helpers/__init__.py: sha256:678e42456d9e10923c8b9a93691cdd993de3433448a184fa72a0c31f4ae086d5
-    .agents/skills/xlsx/scripts/office/helpers/pptx_chart.py: sha256:47ac266f7d39d11ede6bb0d1f3a19d801394fd2964636f1b48beb701f1832964
-    .agents/skills/xlsx/scripts/office/helpers/pptx_slide.py: sha256:7b9f69b4a5bd6a2d9eabf9e0e3e796d7a421373145f6a8cd11f60b7ba2d6a5d0
+    .agents/skills/xlsx/LICENSE.txt: sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd
+    .agents/skills/xlsx/SKILL.md: sha256:f32b1c2b5d5d31e02964df110d6489613d9345f86830c118cfe24159d8448ce6
+    .agents/skills/xlsx/scripts/office/helpers/__init__.py: sha256:5c456ffc522900399b5f9402f92d66aaf2d9f87655d236c69f60bf07f4fd7c9b
+    .agents/skills/xlsx/scripts/office/helpers/pptx_chart.py: sha256:aed734e9a6c743ae712fc228c868bf0f6abcfb6a53549eefb19081b15d240fda
+    .agents/skills/xlsx/scripts/office/helpers/pptx_slide.py: sha256:06fe06953bf038826b85ecc142f4dc9299a37fa0c4e4dd9b00b10486df33524d
     .agents/skills/xlsx/scripts/office/helpers/pptx_theme.py: sha256:ebb54c56e9c13807f5f98f0cae22d47cdd0162da8525eaa664e3f2c8c8d6bb03
     .agents/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chart.xsd: sha256:41b93bd8857cc68b1e43be2806a872d736a9bdd6566900062d8fdb57d7bbb354
     .agents/skills/xlsx/scripts/office/schemas/ISO-IEC29500-4_2016/dml-chartDrawing.xsd: sha256:3fd0586f2637b98bb9886f0e0b67d89e1cc987c2d158cc7deb5f5b9890ced412
@@ -367,19 +373,19 @@ dependencies:
     .agents/skills/xlsx/scripts/office/schemas/microsoft/wml-cid-2016.xsd: sha256:127ca209fa73d7cb708449cb355c871867948a96e4a74f7bf5811ef62d17991d
     .agents/skills/xlsx/scripts/office/schemas/microsoft/wml-sdtdatahash-2020.xsd: sha256:842e7163409c8d74f4d7088a8bc99500d80bc75332681a0980055b08f374a604
     .agents/skills/xlsx/scripts/office/schemas/microsoft/wml-symex-2015.xsd: sha256:16f6f8072249f431370723c2cd8974672e0d9c897e00e97dd918079df934871b
-    .agents/skills/xlsx/scripts/office/soffice.py: sha256:df2c8d7249c132a4512d744482e4b5ed0ecbe885f0bcfb1295e7e6a7ced0432c
-    .agents/skills/xlsx/scripts/office/validate.py: sha256:346a4c89d92fff55e610f11efda48c30228815b29bdb10b987e48f7af70acf1e
+    .agents/skills/xlsx/scripts/office/soffice.py: sha256:bcfa227707681ffbecc0f0af5c4e7155407b3baaf5cec5cdd41387c97cdd40c7
+    .agents/skills/xlsx/scripts/office/validate.py: sha256:8c10ec61d8e880877515019e1fe8fab9a1f590c9e50ed0631418e960aca1e313
     .agents/skills/xlsx/scripts/office/validators/__init__.py: sha256:83e0f035c5abea238d3f2c3968afbd511ed022b527b7c9cb60a9434cc34ff987
-    .agents/skills/xlsx/scripts/office/validators/base.py: sha256:f818ea28c793ba42960fa4498265e2632a62c86f7b5d6aff6fa89dacc02d59ea
-    .agents/skills/xlsx/scripts/office/validators/docx.py: sha256:93d3444c0ef3f043d21a2285c46d2cda478426b930dc33dcf3b11265935517b5
-    .agents/skills/xlsx/scripts/office/validators/pptx.py: sha256:17eadad2b7a8374ccbe4cda45693bcd6a36f9d61a7d60f9c9ceef9464dec8299
-    .agents/skills/xlsx/scripts/office/validators/redlining.py: sha256:ed50d0885eee4b9c387f546b059bcaed64086815880a5167336244f93e305123
-    .agents/skills/xlsx/scripts/recalc.py: sha256:66f6e726d5a53cfabea0b6471d6669deb95e54e96cb7913b687e4388da1bb3d9
-  content_hash: sha256:77ac2688d9064586b9695646d1269a6cd84e4efb9286048ac50ddd93ebf95df1
+    .agents/skills/xlsx/scripts/office/validators/base.py: sha256:6129ec6a4fc0a4aa78af1434f9baa73994cc24d3261afda4e680e00f215cbf3b
+    .agents/skills/xlsx/scripts/office/validators/docx.py: sha256:7b0f1a23c9cd9ff07187d9d7d359f62317f94a5e389d63fd19766e1688a195a2
+    .agents/skills/xlsx/scripts/office/validators/pptx.py: sha256:3a100ec5f00ae183bca67f4aaa8e3e902caee60254e141b8120f32c53d85cee7
+    .agents/skills/xlsx/scripts/office/validators/redlining.py: sha256:f9c4455adc32b3890d5203d6c25d868d98d7e970bbad76b686f502950737599a
+    .agents/skills/xlsx/scripts/recalc.py: sha256:7265aa4a41f5273596ee5694ce8a4d881c18adafb6203fece769107d08403263
+  content_hash: sha256:e63cb12c78d73d0962941e9a912c9e75a5a90ca3250b7ab4a6cb8ed839017118
 - repo_url: ayghri/i-have-adhd
   name: i-have-adhd
   host: github.com
-  resolved_commit: b15d0be58f55b33972ba3e39709e0e5208ef30cb
+  resolved_commit: 658a9d0ff51e087300d864d8fa3569426337f997
   version: unknown
   virtual_path: skills/i-have-adhd
   is_virtual: true
@@ -390,18 +396,18 @@ dependencies:
   - .agents/skills/i-have-adhd/agents/gemini.toml
   - .agents/skills/i-have-adhd/agents/openai.yaml
   deployed_file_hashes:
-    .agents/skills/i-have-adhd/SKILL.md: sha256:3170b16ace00aecb0dd7feb54c0b5aa642e7502acda06ecd24fd89a11c7127e9
-    .agents/skills/i-have-adhd/agents/gemini.toml: sha256:5108a6123beb9df24846e0dd3f902c652d18522dfbc56e5762032ea383041c62
+    .agents/skills/i-have-adhd/SKILL.md: sha256:88955c019bbb1419ff4b49dbb1f80a867467de6233d7865af2e06a7d7b76c7d3
+    .agents/skills/i-have-adhd/agents/gemini.toml: sha256:e1a26c1b9f5772f8321f914407a0b1dfee47c20aa32fbb8c76e7b1d72a05f449
     .agents/skills/i-have-adhd/agents/openai.yaml: sha256:2c51291283dcefdca43ca6b0c08172f225c7c26a9783ec444d6bdfa51ca96f8f
-  content_hash: sha256:27e3b1d7339b6898419c6df77e1339bbd8362e5926e86bb991417c60af390b81
+  content_hash: sha256:9a1d144f3a19178e9265b83013db7435a3d1da916e216a72c243ada77736a006
 - repo_url: humanlayer/skills
   name: improve-claude-md
   host: github.com
-  resolved_commit: ca7c8088db69e315a8b2deea43820270457f8f3c
+  resolved_commit: 4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329
   version: 1.0.0
   virtual_path: plugins/improve-claude-md
   is_virtual: true
-  package_type: skill_bundle
+  package_type: marketplace_plugin
   deployed_files:
   - .agents/skills/improve-claude-md
   - .agents/skills/improve-claude-md/SKILL.md
@@ -412,7 +418,7 @@ dependencies:
 - repo_url: humanlayer/skills
   name: show-me
   host: github.com
-  resolved_commit: ca7c8088db69e315a8b2deea43820270457f8f3c
+  resolved_commit: 4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329
   version: 1.0.1
   virtual_path: plugins/show-me
   is_virtual: true
@@ -429,7 +435,7 @@ dependencies:
 - repo_url: mattpocock/skills
   name: grill-me
   host: github.com
-  resolved_commit: c55ee46073ed923f86ce59a5eb3b6d895095d1b7
+  resolved_commit: 558baad362af1352fb24c7998d758ba15ed8d581
   version: unknown
   virtual_path: skills/productivity/grill-me
   is_virtual: true
@@ -514,7 +520,7 @@ deployments:
   owners:
   - ayghri/i-have-adhd/skills/i-have-adhd
   active_owner: ayghri/i-have-adhd/skills/i-have-adhd
-  content_hash: sha256:3170b16ace00aecb0dd7feb54c0b5aa642e7502acda06ecd24fd89a11c7127e9
+  content_hash: sha256:88955c019bbb1419ff4b49dbb1f80a867467de6233d7865af2e06a7d7b76c7d3
 - kind: project-relative
   target: copilot
   value: .agents/skills/i-have-adhd/agents/gemini.toml
@@ -523,7 +529,7 @@ deployments:
   owners:
   - ayghri/i-have-adhd/skills/i-have-adhd
   active_owner: ayghri/i-have-adhd/skills/i-have-adhd
-  content_hash: sha256:5108a6123beb9df24846e0dd3f902c652d18522dfbc56e5762032ea383041c62
+  content_hash: sha256:e1a26c1b9f5772f8321f914407a0b1dfee47c20aa32fbb8c76e7b1d72a05f449
 - kind: project-relative
   target: copilot
   value: .agents/skills/i-have-adhd/agents/openai.yaml
@@ -577,7 +583,7 @@ deployments:
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
-  content_hash: sha256:0f4592dcb53cf2b5d6b7febee6b4152018b565551a1c29e3c612f57b218ab295
+  content_hash: sha256:b483b56d6673134497e45489c317f26ae0f1429c194db0297e43073e17e6748c
 - kind: project-relative
   target: copilot
   value: .agents/skills/mcp-builder/reference/evaluation.md
@@ -604,7 +610,16 @@ deployments:
   owners:
   - anthropics/skills/skills/mcp-builder
   active_owner: anthropics/skills/skills/mcp-builder
-  content_hash: sha256:c3ba35a4f599dd53be9c6555ae72c19a7bf412cd5426576c2c08d42755482c66
+  content_hash: sha256:ee3c95d812e450f6168b734390d0c9ef6f8ebeef041d73a122c972dfbd4d476a
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/mcp-builder/reference/node_mcp_server_v2.md
+  runtime: null
+  scope: project
+  owners:
+  - anthropics/skills/skills/mcp-builder
+  active_owner: anthropics/skills/skills/mcp-builder
+  content_hash: sha256:49b2fe48f33910b743ae3a56353fffa5d5f252f531053f24f2da4e5914c0d3aa
 - kind: project-relative
   target: copilot
   value: .agents/skills/mcp-builder/reference/python_mcp_server.md
@@ -661,13 +676,31 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: copilot
+  value: .agents/skills/pdf/FORMS.md
+  runtime: null
+  scope: project
+  owners:
+  - anthropics/skills/skills/pdf
+  active_owner: anthropics/skills/skills/pdf
+  content_hash: sha256:d5df5757e23634cd8a1a37e092af6c3b3b63afb3fd3ce86337fce9017cc3ee9f
+- kind: project-relative
+  target: copilot
   value: .agents/skills/pdf/LICENSE.txt
   runtime: null
   scope: project
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
-  content_hash: sha256:79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa
+  content_hash: sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/pdf/REFERENCE.md
+  runtime: null
+  scope: project
+  owners:
+  - anthropics/skills/skills/pdf
+  active_owner: anthropics/skills/skills/pdf
+  content_hash: sha256:07af9a8f59e77e88fe9b238a403348244f38a4771c54911c412716d8f88f0ea9
 - kind: project-relative
   target: copilot
   value: .agents/skills/pdf/SKILL.md
@@ -676,25 +709,7 @@ deployments:
   owners:
   - anthropics/skills/skills/pdf
   active_owner: anthropics/skills/skills/pdf
-  content_hash: sha256:9f78b8359fbd4943ad260a7a1e436e5a96503406d6c34e99f69223d647d85b9c
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/pdf/forms.md
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/skills/skills/pdf
-  active_owner: anthropics/skills/skills/pdf
-  content_hash: sha256:9530b3f57034792e0242a3abfe8b3c296466329551916f2ff6c5a70db78f7e44
-- kind: project-relative
-  target: copilot
-  value: .agents/skills/pdf/reference.md
-  runtime: null
-  scope: project
-  owners:
-  - anthropics/skills/skills/pdf
-  active_owner: anthropics/skills/skills/pdf
-  content_hash: sha256:03a5f964f8abecbbe156f363356e927e864d7ee964f1012c84ee1bfc8acbeb95
+  content_hash: sha256:d1c7caf5f35eb7d37877dd7fc33a095037be2b34fb5d2f7f4d43bde3165bb4ee
 - kind: project-relative
   target: copilot
   value: .agents/skills/pdf/scripts/check_bounding_boxes.py
@@ -784,7 +799,7 @@ deployments:
   owners:
   - anthropics/skills/skills/pptx
   active_owner: anthropics/skills/skills/pptx
-  content_hash: sha256:79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa
+  content_hash: sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd
 - kind: project-relative
   target: copilot
   value: .agents/skills/pptx/SKILL.md
@@ -793,7 +808,7 @@ deployments:
   owners:
   - anthropics/skills/skills/pptx
   active_owner: anthropics/skills/skills/pptx
-  content_hash: sha256:a7ff03e2c85b636f55232a6b1555f5dd90216b7a1a359ab289d8364e6acbc6a0
+  content_hash: sha256:598c981d93f2173b251f86a4bc94e9fb4e4f5ddaa314ba2dd4eca24b7a07808e
 - kind: project-relative
   target: copilot
   value: .agents/skills/pptx/scripts/__init__.py
@@ -811,7 +826,16 @@ deployments:
   owners:
   - anthropics/skills/skills/pptx
   active_owner: anthropics/skills/skills/pptx
-  content_hash: sha256:3922f819ee1f6b8bdc6aa146d1a86de70640f5f919321fe3f01a764482ff69c9
+  content_hash: sha256:23a4c66a9f43e651189cbc9f82ba0a8271d19dc8d44cf0c426dda66f7eb6a93a
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/pptx/scripts/apply_theme.js
+  runtime: null
+  scope: project
+  owners:
+  - anthropics/skills/skills/pptx
+  active_owner: anthropics/skills/skills/pptx
+  content_hash: sha256:e440b33c43f2e707076cb64b57ca926ce886564b115c19ee23ac487bdb1a6259
 - kind: project-relative
   target: copilot
   value: .agents/skills/pptx/scripts/clean.py
@@ -829,7 +853,7 @@ deployments:
   owners:
   - anthropics/skills/skills/pptx
   active_owner: anthropics/skills/skills/pptx
-  content_hash: sha256:678e42456d9e10923c8b9a93691cdd993de3433448a184fa72a0c31f4ae086d5
+  content_hash: sha256:5c456ffc522900399b5f9402f92d66aaf2d9f87655d236c69f60bf07f4fd7c9b
 - kind: project-relative
   target: copilot
   value: .agents/skills/pptx/scripts/office/helpers/pptx_chart.py
@@ -838,7 +862,7 @@ deployments:
   owners:
   - anthropics/skills/skills/pptx
   active_owner: anthropics/skills/skills/pptx
-  content_hash: sha256:47ac266f7d39d11ede6bb0d1f3a19d801394fd2964636f1b48beb701f1832964
+  content_hash: sha256:aed734e9a6c743ae712fc228c868bf0f6abcfb6a53549eefb19081b15d240fda
 - kind: project-relative
   target: copilot
   value: .agents/skills/pptx/scripts/office/helpers/pptx_slide.py
@@ -847,7 +871,7 @@ deployments:
   owners:
   - anthropics/skills/skills/pptx
   active_owner: anthropics/skills/skills/pptx
-  content_hash: sha256:7b9f69b4a5bd6a2d9eabf9e0e3e796d7a421373145f6a8cd11f60b7ba2d6a5d0
+  content_hash: sha256:06fe06953bf038826b85ecc142f4dc9299a37fa0c4e4dd9b00b10486df33524d
 - kind: project-relative
   target: copilot
   value: .agents/skills/pptx/scripts/office/helpers/pptx_theme.py
@@ -1216,7 +1240,7 @@ deployments:
   owners:
   - anthropics/skills/skills/pptx
   active_owner: anthropics/skills/skills/pptx
-  content_hash: sha256:df2c8d7249c132a4512d744482e4b5ed0ecbe885f0bcfb1295e7e6a7ced0432c
+  content_hash: sha256:bcfa227707681ffbecc0f0af5c4e7155407b3baaf5cec5cdd41387c97cdd40c7
 - kind: project-relative
   target: copilot
   value: .agents/skills/pptx/scripts/office/validate.py
@@ -1225,7 +1249,7 @@ deployments:
   owners:
   - anthropics/skills/skills/pptx
   active_owner: anthropics/skills/skills/pptx
-  content_hash: sha256:346a4c89d92fff55e610f11efda48c30228815b29bdb10b987e48f7af70acf1e
+  content_hash: sha256:8c10ec61d8e880877515019e1fe8fab9a1f590c9e50ed0631418e960aca1e313
 - kind: project-relative
   target: copilot
   value: .agents/skills/pptx/scripts/office/validators/__init__.py
@@ -1243,7 +1267,7 @@ deployments:
   owners:
   - anthropics/skills/skills/pptx
   active_owner: anthropics/skills/skills/pptx
-  content_hash: sha256:f818ea28c793ba42960fa4498265e2632a62c86f7b5d6aff6fa89dacc02d59ea
+  content_hash: sha256:6129ec6a4fc0a4aa78af1434f9baa73994cc24d3261afda4e680e00f215cbf3b
 - kind: project-relative
   target: copilot
   value: .agents/skills/pptx/scripts/office/validators/docx.py
@@ -1252,7 +1276,7 @@ deployments:
   owners:
   - anthropics/skills/skills/pptx
   active_owner: anthropics/skills/skills/pptx
-  content_hash: sha256:93d3444c0ef3f043d21a2285c46d2cda478426b930dc33dcf3b11265935517b5
+  content_hash: sha256:7b0f1a23c9cd9ff07187d9d7d359f62317f94a5e389d63fd19766e1688a195a2
 - kind: project-relative
   target: copilot
   value: .agents/skills/pptx/scripts/office/validators/pptx.py
@@ -1261,7 +1285,7 @@ deployments:
   owners:
   - anthropics/skills/skills/pptx
   active_owner: anthropics/skills/skills/pptx
-  content_hash: sha256:17eadad2b7a8374ccbe4cda45693bcd6a36f9d61a7d60f9c9ceef9464dec8299
+  content_hash: sha256:3a100ec5f00ae183bca67f4aaa8e3e902caee60254e141b8120f32c53d85cee7
 - kind: project-relative
   target: copilot
   value: .agents/skills/pptx/scripts/office/validators/redlining.py
@@ -1270,7 +1294,16 @@ deployments:
   owners:
   - anthropics/skills/skills/pptx
   active_owner: anthropics/skills/skills/pptx
-  content_hash: sha256:ed50d0885eee4b9c387f546b059bcaed64086815880a5167336244f93e305123
+  content_hash: sha256:f9c4455adc32b3890d5203d6c25d868d98d7e970bbad76b686f502950737599a
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/pptx/scripts/slide_text.py
+  runtime: null
+  scope: project
+  owners:
+  - anthropics/skills/skills/pptx
+  active_owner: anthropics/skills/skills/pptx
+  content_hash: sha256:0deab09d4ae494411ee893f9c69fffc19fe264a6053990a2f066334c0d88d422
 - kind: project-relative
   target: copilot
   value: .agents/skills/pptx/scripts/thumbnail.py
@@ -1495,7 +1528,7 @@ deployments:
   owners:
   - anthropics/skills/skills/xlsx
   active_owner: anthropics/skills/skills/xlsx
-  content_hash: sha256:79f6d8f5b427252fa3b1c11ecdbdb6bf610b944f7530b4de78f770f38741cfaa
+  content_hash: sha256:58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd
 - kind: project-relative
   target: copilot
   value: .agents/skills/xlsx/SKILL.md
@@ -1504,7 +1537,7 @@ deployments:
   owners:
   - anthropics/skills/skills/xlsx
   active_owner: anthropics/skills/skills/xlsx
-  content_hash: sha256:6712b39718fe815054abca9c3ee72f989613e6f771c8a5c58f30a65a6c905622
+  content_hash: sha256:f32b1c2b5d5d31e02964df110d6489613d9345f86830c118cfe24159d8448ce6
 - kind: project-relative
   target: copilot
   value: .agents/skills/xlsx/scripts/office/helpers/__init__.py
@@ -1513,7 +1546,7 @@ deployments:
   owners:
   - anthropics/skills/skills/xlsx
   active_owner: anthropics/skills/skills/xlsx
-  content_hash: sha256:678e42456d9e10923c8b9a93691cdd993de3433448a184fa72a0c31f4ae086d5
+  content_hash: sha256:5c456ffc522900399b5f9402f92d66aaf2d9f87655d236c69f60bf07f4fd7c9b
 - kind: project-relative
   target: copilot
   value: .agents/skills/xlsx/scripts/office/helpers/pptx_chart.py
@@ -1522,7 +1555,7 @@ deployments:
   owners:
   - anthropics/skills/skills/xlsx
   active_owner: anthropics/skills/skills/xlsx
-  content_hash: sha256:47ac266f7d39d11ede6bb0d1f3a19d801394fd2964636f1b48beb701f1832964
+  content_hash: sha256:aed734e9a6c743ae712fc228c868bf0f6abcfb6a53549eefb19081b15d240fda
 - kind: project-relative
   target: copilot
   value: .agents/skills/xlsx/scripts/office/helpers/pptx_slide.py
@@ -1531,7 +1564,7 @@ deployments:
   owners:
   - anthropics/skills/skills/xlsx
   active_owner: anthropics/skills/skills/xlsx
-  content_hash: sha256:7b9f69b4a5bd6a2d9eabf9e0e3e796d7a421373145f6a8cd11f60b7ba2d6a5d0
+  content_hash: sha256:06fe06953bf038826b85ecc142f4dc9299a37fa0c4e4dd9b00b10486df33524d
 - kind: project-relative
   target: copilot
   value: .agents/skills/xlsx/scripts/office/helpers/pptx_theme.py
@@ -1900,7 +1933,7 @@ deployments:
   owners:
   - anthropics/skills/skills/xlsx
   active_owner: anthropics/skills/skills/xlsx
-  content_hash: sha256:df2c8d7249c132a4512d744482e4b5ed0ecbe885f0bcfb1295e7e6a7ced0432c
+  content_hash: sha256:bcfa227707681ffbecc0f0af5c4e7155407b3baaf5cec5cdd41387c97cdd40c7
 - kind: project-relative
   target: copilot
   value: .agents/skills/xlsx/scripts/office/validate.py
@@ -1909,7 +1942,7 @@ deployments:
   owners:
   - anthropics/skills/skills/xlsx
   active_owner: anthropics/skills/skills/xlsx
-  content_hash: sha256:346a4c89d92fff55e610f11efda48c30228815b29bdb10b987e48f7af70acf1e
+  content_hash: sha256:8c10ec61d8e880877515019e1fe8fab9a1f590c9e50ed0631418e960aca1e313
 - kind: project-relative
   target: copilot
   value: .agents/skills/xlsx/scripts/office/validators/__init__.py
@@ -1927,7 +1960,7 @@ deployments:
   owners:
   - anthropics/skills/skills/xlsx
   active_owner: anthropics/skills/skills/xlsx
-  content_hash: sha256:f818ea28c793ba42960fa4498265e2632a62c86f7b5d6aff6fa89dacc02d59ea
+  content_hash: sha256:6129ec6a4fc0a4aa78af1434f9baa73994cc24d3261afda4e680e00f215cbf3b
 - kind: project-relative
   target: copilot
   value: .agents/skills/xlsx/scripts/office/validators/docx.py
@@ -1936,7 +1969,7 @@ deployments:
   owners:
   - anthropics/skills/skills/xlsx
   active_owner: anthropics/skills/skills/xlsx
-  content_hash: sha256:93d3444c0ef3f043d21a2285c46d2cda478426b930dc33dcf3b11265935517b5
+  content_hash: sha256:7b0f1a23c9cd9ff07187d9d7d359f62317f94a5e389d63fd19766e1688a195a2
 - kind: project-relative
   target: copilot
   value: .agents/skills/xlsx/scripts/office/validators/pptx.py
@@ -1945,7 +1978,7 @@ deployments:
   owners:
   - anthropics/skills/skills/xlsx
   active_owner: anthropics/skills/skills/xlsx
-  content_hash: sha256:17eadad2b7a8374ccbe4cda45693bcd6a36f9d61a7d60f9c9ceef9464dec8299
+  content_hash: sha256:3a100ec5f00ae183bca67f4aaa8e3e902caee60254e141b8120f32c53d85cee7
 - kind: project-relative
   target: copilot
   value: .agents/skills/xlsx/scripts/office/validators/redlining.py
@@ -1954,7 +1987,7 @@ deployments:
   owners:
   - anthropics/skills/skills/xlsx
   active_owner: anthropics/skills/skills/xlsx
-  content_hash: sha256:ed50d0885eee4b9c387f546b059bcaed64086815880a5167336244f93e305123
+  content_hash: sha256:f9c4455adc32b3890d5203d6c25d868d98d7e970bbad76b686f502950737599a
 - kind: project-relative
   target: copilot
   value: .agents/skills/xlsx/scripts/recalc.py
@@ -1963,5 +1996,4 @@ deployments:
   owners:
   - anthropics/skills/skills/xlsx
   active_owner: anthropics/skills/skills/xlsx
-  content_hash: sha256:66f6e726d5a53cfabea0b6471d6669deb95e54e96cb7913b687e4388da1bb3d9
-mcp_target_servers: {}
+  content_hash: sha256:7265aa4a41f5273596ee5694ce8a4d881c18adafb6203fece769107d08403263
